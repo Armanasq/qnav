@@ -7,7 +7,7 @@
     "numpy": "1.26.4",
     "blas": "openblas64",
     "threads": 32,
-    "commit": "19f0dbf"
+    "commit": "46886db-dirty"
   },
   "configuration": {
     "estimator": "Eskf (gate 0.999, gravity always, mag when referenced)",
@@ -39,7 +39,7 @@
       "median_tilt_rmse_deg": 1.9733099162481134,
       "median_heading_rmse_deg": 2.262605137810704,
       "heading_observable_trials": 8,
-      "median_realtime_factor": 25.077599592704434,
+      "median_realtime_factor": 7.243547430317325,
       "mag_aided_trials": 8
     },
     "EuRoC-MAV": {
@@ -48,7 +48,7 @@
       "median_tilt_rmse_deg": 3.484550260893744,
       "median_heading_rmse_deg": "n/a",
       "heading_observable_trials": 0,
-      "median_realtime_factor": 19.78092781717391,
+      "median_realtime_factor": 6.391043037358117,
       "mag_aided_trials": 0
     },
     "Myon": {
@@ -57,7 +57,7 @@
       "median_tilt_rmse_deg": 0.5952273224915738,
       "median_heading_rmse_deg": "n/a",
       "heading_observable_trials": 0,
-      "median_realtime_factor": 13.492366965468701,
+      "median_realtime_factor": 4.478373069004909,
       "mag_aided_trials": 0
     },
     "OxIOD": {
@@ -66,7 +66,7 @@
       "median_tilt_rmse_deg": 2.485492224399192,
       "median_heading_rmse_deg": 3.3282810392371633,
       "heading_observable_trials": 8,
-      "median_realtime_factor": 23.809665267287038,
+      "median_realtime_factor": 10.125464215231254,
       "mag_aided_trials": 8
     },
     "RepoIMU": {
@@ -75,7 +75,7 @@
       "median_tilt_rmse_deg": 0.5225359932833424,
       "median_heading_rmse_deg": 0.6818438429750056,
       "heading_observable_trials": 8,
-      "median_realtime_factor": 23.80669052371138,
+      "median_realtime_factor": 8.42590279034529,
       "mag_aided_trials": 8
     },
     "TUM-VI": {
@@ -84,7 +84,7 @@
       "median_tilt_rmse_deg": 5.617896203139986,
       "median_heading_rmse_deg": "n/a",
       "heading_observable_trials": 0,
-      "median_realtime_factor": 19.97399962972026,
+      "median_realtime_factor": 8.284283349577617,
       "mag_aided_trials": 0
     },
     "diodem": {
@@ -93,7 +93,7 @@
       "median_tilt_rmse_deg": 0.8220942072439266,
       "median_heading_rmse_deg": 4.522155496309864,
       "heading_observable_trials": 8,
-      "median_realtime_factor": 60.55567058587734,
+      "median_realtime_factor": 19.59681628586125,
       "mag_aided_trials": 8
     }
   },
@@ -114,7 +114,7 @@
         "mag": 0.20061560628809005
       },
       "rejection_rate": 0.06362200579099764,
-      "realtime_factor": 24.413018677576098,
+      "realtime_factor": 8.577664024774903,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -164,7 +164,7 @@
         "mag": 0.17544705036298003
       },
       "rejection_rate": 0.06564885496183206,
-      "realtime_factor": 25.03551538744388,
+      "realtime_factor": 7.553539427592461,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -214,7 +214,7 @@
         "mag": 0.27492559322723126
       },
       "rejection_rate": 0.07162411160831798,
-      "realtime_factor": 25.147386366281467,
+      "realtime_factor": 6.781905844023333,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -264,7 +264,7 @@
         "mag": 0.2463929109813409
       },
       "rejection_rate": 0.07538826006843906,
-      "realtime_factor": 25.26465190707977,
+      "realtime_factor": 6.787771056990841,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -314,7 +314,7 @@
         "mag": 0.01896683545870502
       },
       "rejection_rate": 0.05754145827849434,
-      "realtime_factor": 25.22995071090182,
+      "realtime_factor": 7.8349920177950025,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -364,7 +364,7 @@
         "mag": 0.023571826750028627
       },
       "rejection_rate": 0.062279547249276125,
-      "realtime_factor": 25.11968379796499,
+      "realtime_factor": 6.93355543304219,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -414,7 +414,7 @@
         "mag": 0.1061185659073653
       },
       "rejection_rate": 0.06188925081433225,
-      "realtime_factor": 24.744751419519275,
+      "realtime_factor": 6.808639734634409,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -464,7 +464,7 @@
         "mag": 0.10346187490949182
       },
       "rejection_rate": 0.056731813246471224,
-      "realtime_factor": 24.114205092944804,
+      "realtime_factor": 8.321131854566028,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -513,7 +513,7 @@
         "accel": 3.312787958355879
       },
       "rejection_rate": 0.016926720534967958,
-      "realtime_factor": 18.90674637094686,
+      "realtime_factor": 6.156341150740783,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -562,7 +562,7 @@
         "accel": 7.943753965538004
       },
       "rejection_rate": 0.1123817506885403,
-      "realtime_factor": 20.48657674502022,
+      "realtime_factor": 6.8381705615455415,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -611,7 +611,7 @@
         "accel": 18.68965632006779
       },
       "rejection_rate": 0.26208675711828777,
-      "realtime_factor": 20.566591971198065,
+      "realtime_factor": 7.370077063677291,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -660,7 +660,7 @@
         "accel": 4.111372440647051
       },
       "rejection_rate": 0.033927056827820185,
-      "realtime_factor": 19.247254637343957,
+      "realtime_factor": 6.625744923975452,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -709,7 +709,7 @@
         "accel": 9.344578013023579
       },
       "rejection_rate": 0.1566844225022736,
-      "realtime_factor": 20.01486751638853,
+      "realtime_factor": 5.330531148189881,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -758,7 +758,7 @@
         "accel": 9.652278128828351
       },
       "rejection_rate": 0.1761427949499347,
-      "realtime_factor": 19.546988117959295,
+      "realtime_factor": 5.325075185141422,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -807,7 +807,7 @@
         "accel": 2.4265736986736983
       },
       "rejection_rate": 0.020337197049525815,
-      "realtime_factor": 13.078458663445643,
+      "realtime_factor": 4.34912599315772,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -856,7 +856,7 @@
         "accel": 1.1282205543574455
       },
       "rejection_rate": 0.004695717505634861,
-      "realtime_factor": 13.489693229396657,
+      "realtime_factor": 4.981735432765848,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -905,7 +905,7 @@
         "accel": 1.7154762202288563
       },
       "rejection_rate": 0.017005964410706363,
-      "realtime_factor": 13.495040701540747,
+      "realtime_factor": 4.607620144852097,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -954,7 +954,7 @@
         "accel": 1.0772813640130947
       },
       "rejection_rate": 0.005623860028372627,
-      "realtime_factor": 13.375155725298443,
+      "realtime_factor": 4.096546902065157,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1003,7 +1003,7 @@
         "accel": 2.1490013562425396
       },
       "rejection_rate": 0.017393686228857085,
-      "realtime_factor": 13.014065747778888,
+      "realtime_factor": 4.083774548715107,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1052,7 +1052,7 @@
         "accel": 16.068012812708112
       },
       "rejection_rate": 0.2284675416814473,
-      "realtime_factor": 13.84380733554832,
+      "realtime_factor": 4.183092891169997,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1101,7 +1101,7 @@
         "accel": 38.20491759979102
       },
       "rejection_rate": 0.3722914048516699,
-      "realtime_factor": 14.648837108213991,
+      "realtime_factor": 5.325746603446343,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1150,7 +1150,7 @@
         "accel": 28.766669573550043
       },
       "rejection_rate": 0.3244698146609343,
-      "realtime_factor": 14.327172868624642,
+      "realtime_factor": 5.230896264376325,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1200,7 +1200,7 @@
         "mag": 0.5190707359109672
       },
       "rejection_rate": 0.0027304347826086956,
-      "realtime_factor": 22.627078854086196,
+      "realtime_factor": 10.670131357310115,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1250,7 +1250,7 @@
         "mag": 0.506958865835036
       },
       "rejection_rate": 0.006166666666666667,
-      "realtime_factor": 24.214880549693405,
+      "realtime_factor": 10.35015098745086,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1300,7 +1300,7 @@
         "mag": 0.5058125062967144
       },
       "rejection_rate": 0.007344827586206896,
-      "realtime_factor": 24.97411911142696,
+      "realtime_factor": 10.689167725691208,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1350,7 +1350,7 @@
         "mag": 0.5408580775738494
       },
       "rejection_rate": 0.0033370786516853934,
-      "realtime_factor": 24.49060589648298,
+      "realtime_factor": 9.212067936261812,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1400,7 +1400,7 @@
         "mag": 1.9834534764491696
       },
       "rejection_rate": 0.004730434782608695,
-      "realtime_factor": 23.429536456973885,
+      "realtime_factor": 11.01667515862413,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1450,7 +1450,7 @@
         "mag": 0.6820251718739601
       },
       "rejection_rate": 0.012928571428571428,
-      "realtime_factor": 23.476096501820376,
+      "realtime_factor": 9.900777443011648,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1500,7 +1500,7 @@
         "mag": 0.8166193340688797
       },
       "rejection_rate": 0.005905882352941177,
-      "realtime_factor": 23.756953658708067,
+      "realtime_factor": 9.066227872882333,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1550,7 +1550,7 @@
         "mag": 0.662733269903602
       },
       "rejection_rate": 0.009945945945945946,
-      "realtime_factor": 23.862376875866005,
+      "realtime_factor": 8.735576890385074,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1600,7 +1600,7 @@
         "mag": 0.023884677525740482
       },
       "rejection_rate": 0.0,
-      "realtime_factor": 23.833706848845686,
+      "realtime_factor": 8.905363857822007,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1650,7 +1650,7 @@
         "mag": 0.021790229143602242
       },
       "rejection_rate": 0.00038888888888888887,
-      "realtime_factor": 23.90044912799627,
+      "realtime_factor": 8.678662962664742,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1700,7 +1700,7 @@
         "mag": 0.06393118357239252
       },
       "rejection_rate": 0.00011156978690170702,
-      "realtime_factor": 23.77153036697914,
+      "realtime_factor": 8.434925932469527,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1750,7 +1750,7 @@
         "mag": 0.05617163000700084
       },
       "rejection_rate": 0.0,
-      "realtime_factor": 23.77967419857708,
+      "realtime_factor": 8.037944428961762,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1800,7 +1800,7 @@
         "mag": 0.06614788678043251
       },
       "rejection_rate": 0.00011340440009072352,
-      "realtime_factor": 23.86542116172511,
+      "realtime_factor": 8.100389049057902,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1850,7 +1850,7 @@
         "mag": 0.006203566464846287
       },
       "rejection_rate": 0.00011308379509216329,
-      "realtime_factor": 22.60260342555406,
+      "realtime_factor": 8.203071487918457,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1900,7 +1900,7 @@
         "mag": 0.027064889633270098
       },
       "rejection_rate": 0.00022333891680625348,
-      "realtime_factor": 23.25485333943394,
+      "realtime_factor": 8.416879648221052,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1950,7 +1950,7 @@
         "mag": 0.09015123044303083
       },
       "rejection_rate": 0.00016666666666666666,
-      "realtime_factor": 24.0281901884787,
+      "realtime_factor": 8.491387663676964,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -1999,7 +1999,7 @@
         "accel": 26.10778858394322
       },
       "rejection_rate": 0.3589360642913022,
-      "realtime_factor": 20.13378567062786,
+      "realtime_factor": 7.987603937877829,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2048,7 +2048,7 @@
         "accel": 5.450726522566951
       },
       "rejection_rate": 0.04625504663789503,
-      "realtime_factor": 19.814213588812667,
+      "realtime_factor": 5.844689617547507,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2097,7 +2097,7 @@
         "accel": 6.657017739924372
       },
       "rejection_rate": 0.0837718674441758,
-      "realtime_factor": 20.620642543999065,
+      "realtime_factor": 9.337832336619892,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2146,7 +2146,7 @@
         "accel": 5.024466216626508
       },
       "rejection_rate": 0.06383936610840987,
-      "realtime_factor": 19.789706656775184,
+      "realtime_factor": 8.580962761277403,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2195,7 +2195,7 @@
         "accel": 24.636085699673682
       },
       "rejection_rate": 0.403016102321976,
-      "realtime_factor": 22.0716782128406,
+      "realtime_factor": 10.115850659197168,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2244,7 +2244,7 @@
         "accel": 1.2245572745625075
       },
       "rejection_rate": 0.0022830181499942925,
-      "realtime_factor": 18.605185696638042,
+      "realtime_factor": 5.551551164596951,
       "mag_aided": false,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2294,7 +2294,7 @@
         "mag": 1.0925552367303482
       },
       "rejection_rate": 0.007042253521126761,
-      "realtime_factor": 62.07093512538395,
+      "realtime_factor": 18.983559183763465,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2344,7 +2344,7 @@
         "mag": 10.380476074268659
       },
       "rejection_rate": 0.013556338028169013,
-      "realtime_factor": 62.17885434550661,
+      "realtime_factor": 20.499816196415424,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2394,7 +2394,7 @@
         "mag": 305.44937828503805
       },
       "rejection_rate": 0.5012323943661972,
-      "realtime_factor": 75.16644719100367,
+      "realtime_factor": 19.535442282147052,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2444,7 +2444,7 @@
         "mag": 3.1400057880993457
       },
       "rejection_rate": 0.049823943661971834,
-      "realtime_factor": 62.545309286427795,
+      "realtime_factor": 19.158715987965092,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2494,7 +2494,7 @@
         "mag": 1.6481722727940997
       },
       "rejection_rate": 0.031778169014084506,
-      "realtime_factor": 55.70408293034023,
+      "realtime_factor": 16.74164420078183,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2544,7 +2544,7 @@
         "mag": 0.040762075927549914
       },
       "rejection_rate": 0.011111111111111112,
-      "realtime_factor": 46.743613198027894,
+      "realtime_factor": 20.546772913635373,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2594,7 +2594,7 @@
         "mag": 0.0177081962652637
       },
       "rejection_rate": 0.005555555555555556,
-      "realtime_factor": 58.68338964290336,
+      "realtime_factor": 20.391285661576457,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
@@ -2644,7 +2644,7 @@
         "mag": 0.013758698799687597
       },
       "rejection_rate": 0.0,
-      "realtime_factor": 59.04040604637073,
+      "realtime_factor": 19.658190289575447,
       "mag_aided": true,
       "noise_values": {
         "gyro_nd": 0.005,
