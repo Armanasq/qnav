@@ -35,7 +35,8 @@ from __future__ import annotations
 import numpy as np
 
 from qnav._validate import ensure_positive_dt, ensure_vector3
-from qnav.attitude import quaternion as quat
+from qnav.attitude import _scalar as sk
+from qnav.attitude import quaternion as quat  # noqa: F401  (docs reference)
 from qnav.frames.earth import (
     WGS84_OMEGA,
     dcm_ned_to_ecef,
@@ -46,7 +47,7 @@ from qnav.frames.earth import (
     transport_rate_ned,
     transverse_radius,
 )
-from qnav.nav.state import NavState
+from qnav.nav.state import NavState, _evolve_unchecked
 
 __all__ = ["gravity_ecef", "propagate_ecef", "propagate_ned", "propagate_state"]
 
@@ -58,19 +59,27 @@ def propagate_ned(state: NavState, omega_ib_b: np.ndarray, f_b: np.ndarray, dt: 
     w = ensure_vector3(omega_ib_b, "omega_ib_b")
     f = ensure_vector3(f_b, "f_b")
     dt = ensure_positive_dt(dt)
+    return _propagate_ned_unchecked(state, w, f, dt)
 
+
+def _propagate_ned_unchecked(state: NavState, w: np.ndarray, f: np.ndarray,
+                             dt: float) -> NavState:
+    """Inner NED step; inputs already validated (estimator loops)."""
     lat, lon, h = (float(x) for x in state.p)
     v = state.v
     w_ie = earth_rate_ned(lat)
     w_en = transport_rate_ned(lat, v, h)
 
     # attitude: nav-frame rotation removed on the left, body increment on the right
-    q_new = quat.normalize(quat.mul(
-        quat.exp(-(w_ie + w_en) * dt), quat.mul(state.q, quat.exp(w * dt))
-    ))
+    q_new = sk.quat_mul(
+        sk.quat_exp(-(w_ie + w_en) * dt),
+        sk.quat_mul(state.q, sk.quat_exp(w * dt)),
+    )
+    q_new = q_new / np.sqrt(q_new @ q_new)
 
     # velocity: specific force resolved at the step-start attitude
-    a = quat.rotate_vector(state.q, f) + gravity_vector(lat, h) - np.cross(2.0 * w_ie + w_en, v)
+    a = (sk.quat_rotate_vector(state.q, f) + gravity_vector(lat, h)
+         - sk.cross3(2.0 * w_ie + w_en, v))
     v_new = v + a * dt
 
     # position: trapezoidal velocity
@@ -81,7 +90,8 @@ def propagate_ned(state: NavState, omega_ib_b: np.ndarray, f_b: np.ndarray, dt: 
     lon_new = lon + v_mid[1] / ((N + h) * np.cos(lat)) * dt
     h_new = h - v_mid[2] * dt
 
-    return state.evolve(q=q_new, v=v_new, p=np.array([lat_new, lon_new, h_new]))
+    return _evolve_unchecked(state, q_new, v_new,
+                             np.array([lat_new, lon_new, h_new]))
 
 
 def gravity_ecef(r_ecef: np.ndarray) -> np.ndarray:
@@ -101,15 +111,18 @@ def propagate_ecef(state: NavState, omega_ib_b: np.ndarray, f_b: np.ndarray, dt:
     dt = ensure_positive_dt(dt)
 
     w_ie = np.array([0.0, 0.0, WGS84_OMEGA])
-    q_new = quat.normalize(quat.mul(
-        quat.exp(-w_ie * dt), quat.mul(state.q, quat.exp(w * dt))
-    ))
+    q_new = sk.quat_mul(
+        sk.quat_exp(-w_ie * dt),
+        sk.quat_mul(state.q, sk.quat_exp(w * dt)),
+    )
+    q_new = q_new / np.sqrt(q_new @ q_new)
 
-    a = quat.rotate_vector(state.q, f) + gravity_ecef(state.p) - np.cross(2.0 * w_ie, state.v)
+    a = (sk.quat_rotate_vector(state.q, f) + gravity_ecef(state.p)
+         - sk.cross3(2.0 * w_ie, state.v))
     v_new = state.v + a * dt
     p_new = state.p + 0.5 * (state.v + v_new) * dt
 
-    return state.evolve(q=q_new, v=v_new, p=p_new)
+    return _evolve_unchecked(state, q_new, v_new, p_new)
 
 
 def propagate_state(state: NavState, omega_ib_b: np.ndarray, f_b: np.ndarray, dt: float) -> NavState:

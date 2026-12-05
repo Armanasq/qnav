@@ -1,8 +1,8 @@
-"""QUEST (QUaternion ESTimator, Shuster 1981) — fast optimal Wahba solution.
+"""QUEST (QUaternion ESTimator, Shuster 1981) — optimal Wahba solution.
 
 QUEST avoids the 4×4 eigendecomposition by solving the characteristic
 equation of Davenport's K for its largest root λ_max with Newton iteration
-from the excellent starting guess ``λ₀ = Σ wᵢ`` (= 1 with qnav's normalized
+from the starting guess ``λ₀ = Σ wᵢ`` (= 1 with qnav's normalized
 weights), then forms the optimal quaternion via the Gibbs-vector / adjoint
 formulation:
 

@@ -54,7 +54,7 @@ All of these are O(1) operations on small fixed-size arrays. At 1 kHz, the predi
 
 The `so3.log` function has a Python loop over the batch dimension. This is a known limitation and a deliberate trade-off: the three-branch logic (small angle, generic, near-π) is difficult to vectorize cleanly in pure NumPy without introducing masked operations that are harder to read and test.
 
-For batch sizes up to ~1000, the Python loop is fast enough (< 1 ms). For larger batches in offline processing, consider:
+For batch sizes up to ~1000, the Python loop stays under 1 ms. For larger batches in offline processing, consider:
 
 ```python
 # Vectorized alternative for the generic branch only (no near-pi handling):
@@ -116,3 +116,40 @@ Conclusion recorded for the native-acceleration policy: the pure-NumPy
 No measured workload currently fails its latency target, so no C++/Rust
 kernel is justified yet (see the policy above: profile first, accelerate
 only proven bottlenecks).
+
+## Single-sample kernels (measured optimization, same machine/commit family)
+
+Profiling the estimator steps showed the cost was NumPy *dispatch overhead*
+on single 3-vectors/quaternions — `np.cross` spends ~3x its arithmetic in
+`moveaxis`, and the batch-general `quat.mul`/`exp` pay broadcasting machinery
+per call. `qnav/attitude/_scalar.py` provides the same mathematics specialized
+to single samples (conformance-tested against the reference batch
+implementations, which remain the source of truth), used only inside the
+estimator inner loops. Measured medians before → after:
+
+| benchmark | before | after | speedup |
+|---|---|---|---|
+| Eskf.predict ×1000 | 93.7 ms | 34.5 ms | 2.7× |
+| Eskf predict + gravity update ×1000 | 235 ms | 148 ms | 1.6× |
+| NavEskf.predict ×1000 | 259 ms | 116 ms | 2.2× |
+| ImuPreintegration.integrate ×1000 | 135 ms | 72 ms | 1.9× |
+| NavEskf 10 s replay @ 1 kHz | 2.60 s (3.8× RT) | 1.30 s (**7.7× RT**) | 2.0× |
+| NavEskf 60 s covariance propagation | 1.57 s | 0.69 s | 2.3× |
+
+Also in this pass (accuracy, not just speed): the `(1 − cos θ)/θ²`
+coefficient in `so3.exp` / `left_jacobian` / the single-sample kernels now uses the
+cancellation-free identity `2·sin²(θ/2)/θ²` (the naive difference lost up to
+~10% relative accuracy just above the 1e-8 series switch); covariance
+propagation and Joseph updates re-symmetrize `P` each step; the Kalman gain
+is solved as a linear system instead of forming `S⁻¹`. The batch `so3.exp`
+pays ~55 ns/item extra for the stable coefficient — accepted deliberately.
+
+
+<figure markdown>
+![Median per-operation cost of the estimator hot paths](../assets/figures/solver_bench_light.svg#only-light)
+![Median per-operation cost of the estimator hot paths](../assets/figures/solver_bench_dark.svg#only-dark)
+<figcaption>Median per-operation cost from the committed micro-benchmark artifact (benchmarks/results.json; environment in the title). Batched SO(3)/quaternion kernels run at nanoseconds per item; full ESKF steps — propagation plus gated update — stay near a hundred microseconds, which is the 7.7× real-time headroom at 1 kHz quoted above. Regenerate with docs/.visualization_sources/fig_solver_bench.py.</figcaption>
+</figure>
+
+Native acceleration remains unjustified: the tuned NumPy stack now clears
+1 kHz with 7.7× headroom on a laptop core.

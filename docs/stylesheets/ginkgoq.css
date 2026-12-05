@@ -1,0 +1,509 @@
+/* GinkgoQ design tokens for qnav documentation.
+   Source of truth: ~/project/design_system.md */
+
+:root {
+  --md-primary-fg-color: #79863c;
+  --md-primary-fg-color--light: #9baa60;
+  --md-primary-fg-color--dark: #667231;
+  --md-accent-fg-color: #79863c;
+  --md-default-bg-color: #f8f8f5;
+  --md-default-fg-color: #101114;
+  --md-typeset-a-color: #79863c;
+  --ginkgo-accent: #79863c;
+  --ginkgo-accent-soft: #edf1df;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #79863c;
+  --md-primary-fg-color--light: #9baa60;
+  --md-primary-fg-color--dark: #667231;
+  --md-accent-fg-color: #9baa60;
+  --md-default-bg-color: #0d0f15;
+  --md-default-fg-color: #eceef8;
+  --md-typeset-a-color: #9baa60;
+  --ginkgo-accent: #9baa60;
+  --ginkgo-accent-soft: rgb(121 134 60 / 0.18);
+}
+
+/* code surfaces are dark in both themes (design system: Code Blocks) */
+:root {
+  --md-code-bg-color: #13141d;
+  --md-code-fg-color: #c8d0f5;
+}
+[data-md-color-scheme="slate"] {
+  --md-code-bg-color: #0d0e18;
+  --md-code-fg-color: #c0caf5;
+}
+.md-typeset pre > code {
+  border: 1px solid #1e2033;
+  border-radius: 8px;
+}
+
+/* prose measure: applied to article typeset except the landing page,
+   which composes its own layout at full grid width */
+.md-content__inner:not(:has(.gk-hero)) > .md-typeset,
+.md-content__inner:not(:has(.gk-hero)) {
+  max-width: 46rem;
+}
+.md-content .md-typeset h1,
+.md-content .md-typeset h2 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* metadata / category labels in mono uppercase */
+.md-typeset .doc-heading,
+.md-typeset .md-tag {
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+}
+
+/* thin borders, quiet tables */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.78rem;
+}
+
+/* figure presentation: caption explains the conclusion */
+.md-typeset figure {
+  margin: 1.2rem auto;
+}
+.md-typeset figcaption {
+  max-width: 42rem;
+  margin: 0.4rem auto 0;
+  font-size: 0.74rem;
+  color: var(--md-default-fg-color--light);
+  text-align: left;
+}
+.md-typeset figure img {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+}
+
+/* keep the green for semantic emphasis only */
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-color: var(--ginkgo-accent);
+}
+.md-typeset .note > .admonition-title {
+  background-color: var(--ginkgo-accent-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Shell: editorial header on neutral surfaces — green is an accent,  */
+/* never a paint bucket (design system: "calm, technical, restrained") */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --gk-surface: #ffffff;
+  --gk-surface-2: #fafaf8;
+  --gk-surface-3: #f3f3ef;
+  --gk-line: #d8d8cf;
+  --gk-fg: #101114;
+  --gk-muted: #5c6070;
+  --md-text-font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --md-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+[data-md-color-scheme="slate"] {
+  --gk-surface: #14161e;
+  --gk-surface-2: #1a1d28;
+  --gk-surface-3: #222638;
+  --gk-line: #2a2f43;
+  --gk-fg: #eceef8;
+  --gk-muted: #a1a6bc;
+}
+
+/* single alignment rail: header content, tabs, and article share edges.
+   px, not rem: Material scales the root font per viewport (125%/137.5%),
+   which would silently widen a rem rail past the viewport. */
+.md-grid {
+  max-width: 1240px;
+}
+
+/* header + tab strip: surface color, hairline border, dark-on-light text */
+.md-header,
+.md-tabs {
+  background-color: var(--gk-surface);
+  color: var(--gk-fg);
+  box-shadow: none;
+}
+.md-header {
+  border-bottom: 1px solid var(--gk-line);
+}
+.md-tabs {
+  border-bottom: 1px solid var(--gk-line);
+}
+.md-header__title,
+.md-header__topic,
+.md-tabs__link,
+.md-header__button {
+  color: var(--gk-fg);
+}
+.md-tabs__list {
+  margin-left: 0;
+}
+.md-tabs__link {
+  color: var(--gk-muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 1;
+  margin-top: 0;
+  padding: 0.75rem 0 calc(0.75rem - 2px);
+  border-bottom: 2px solid transparent;
+}
+.md-tabs__item {
+  padding: 0 0.9rem 0 0;
+  margin-right: 0.4rem;
+}
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: var(--ginkgo-accent);
+}
+.md-tabs__link--active {
+  border-bottom-color: var(--ginkgo-accent);  /* state, not color alone */
+  font-weight: 600;
+  color: var(--gk-fg);
+}
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.35rem;
+}
+.md-header__button,
+.md-header__option .md-header__button {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+html {
+  background-color: var(--md-default-bg-color);
+}
+
+/* search field: quiet inset surface instead of translucent-on-green */
+.md-search__form {
+  background-color: var(--gk-surface-3);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  height: 1.7rem;
+}
+.md-search__form:focus-within {
+  border-color: var(--gk-line);
+  background-color: var(--gk-surface);
+}
+.md-search__form:hover {
+  background-color: var(--gk-surface-2);
+}
+.md-search__input,
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--gk-muted);
+}
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  background-color: var(--gk-surface);
+}
+
+/* page background per design tokens */
+body {
+  background-color: var(--md-default-bg-color);
+}
+
+/* active nav + toc markers use the accent, quietly */
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--ginkgo-accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Landing page components                                             */
+/* ------------------------------------------------------------------ */
+
+.gk-hero {
+  margin: 0.4rem 0 2.4rem;
+}
+.gk-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.4rem;
+  align-items: center;
+}
+@media (max-width: 76em) {
+  .gk-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
+.gk-panel {
+  border: 1px solid var(--gk-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--md-code-bg-color);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.10);
+}
+.gk-panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid #1e2033;
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #747b98;
+}
+.gk-panel-bar::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ginkgo-accent);
+}
+.gk-panel .highlight {
+  margin: 0;
+}
+.gk-panel pre {
+  margin: 0;
+}
+.gk-panel pre > code {
+  border: none;
+  border-radius: 0;
+  font-size: 0.66rem;
+  line-height: 1.7;
+  padding: 0.9rem 1.1rem;
+}
+.gk-kicker {
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ginkgo-accent);
+  margin-bottom: 0.7rem;
+}
+.gk-hero h1 {
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.9rem;
+  color: var(--gk-fg);
+  font-weight: 700;
+}
+.gk-hero .gk-lead {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--gk-muted);
+  max-width: 40rem;
+}
+
+/* measured-facts band: hairline grid that stays clean at any wrap */
+.gk-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1px;
+  background: var(--gk-line);
+  border: 1px solid var(--gk-line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 2rem 0 0;
+}
+.gk-facts > div {
+  background: var(--md-default-bg-color);
+  padding: 0.85rem 1rem;
+}
+.gk-facts .gk-num {
+  font-family: var(--md-code-font-family);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--gk-fg);
+}
+.gk-facts .gk-cap {
+  font-family: var(--md-code-font-family);
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gk-muted);
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}
+
+/* action links */
+.gk-actions {
+  margin-top: 1.4rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.gk-actions a {
+  display: inline-block;
+  padding: 0.42rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid var(--gk-line);
+  color: var(--gk-fg);
+  transition: border-color 0.15s, background 0.15s;
+}
+.gk-actions a:hover {
+  border-color: var(--ginkgo-accent);
+  color: var(--ginkgo-accent);
+  background: var(--ginkgo-accent-soft);
+}
+.gk-actions a.gk-primary {
+  background: var(--ginkgo-accent);
+  border-color: var(--ginkgo-accent);
+  color: #ffffff;
+}
+.gk-actions a.gk-primary:hover {
+  background: var(--md-primary-fg-color--dark, #667231);
+  color: #ffffff;
+}
+
+/* subsystem cards: thin borders, inset hover, mono category labels */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > ol > li {
+  border: 1px solid var(--gk-line);
+  border-radius: 10px;
+  background: var(--gk-surface);
+  box-shadow: none;
+  transition: border-color 0.15s, transform 0.15s;
+  padding: 0.9rem 1rem;
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ol > li:hover {
+  border-color: var(--ginkgo-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
+}
+.md-typeset .grid.cards li > p:first-child > strong {
+  font-family: var(--md-code-font-family);
+  font-size: 0.66rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ginkgo-accent);
+  font-weight: 600;
+}
+.md-typeset .grid.cards li > p {
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--gk-muted);
+}
+.md-typeset .grid.cards li hr {
+  display: none;
+}
+
+/* section rules between landing sections */
+.md-typeset .gk-rule {
+  border: none;
+  border-top: 1px solid var(--gk-line);
+  margin: 2rem 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero refinements to match the brand page                            */
+/* ------------------------------------------------------------------ */
+
+/* short green rule between kicker and headline (brand page motif) */
+.gk-kicker::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ginkgo-accent);
+  margin-top: 0.8rem;
+}
+/* green accent phrase inside the headline */
+.gk-hero h1 .gk-accent {
+  color: var(--ginkgo-accent);
+  white-space: nowrap;        /* "for Python." breaks as one unit */
+}
+.gk-hero h1 {
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 650;
+}
+/* never show permalink pilcrows in the hero */
+.gk-hero .headerlink {
+  display: none;
+}
+.gk-hero {
+  padding-top: 1.6rem;
+}
+
+/* facts: airy hairline columns (no boxes), like the brand process row */
+.gk-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--gk-line);
+  border-bottom: 1px solid var(--gk-line);
+  border-radius: 0;
+  overflow: visible;
+  margin: 2.4rem 0 0;
+}
+.gk-facts > div {
+  background: transparent;
+  padding: 1.1rem 1.4rem;
+  border-left: 1px solid var(--gk-line);
+}
+.gk-facts > div:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+/* numbered landing sections (00-indexed mono labels, brand page motif) */
+.md-content__inner:has(.gk-hero) {
+  counter-reset: gksec -1;
+}
+.md-content__inner:has(.gk-hero) .md-typeset h2,
+.md-content__inner:has(.gk-hero) h2 {
+  counter-increment: gksec;
+  margin-top: 2.6rem;
+}
+.md-content__inner:has(.gk-hero) h2::before {
+  content: counter(gksec, decimal-leading-zero);
+  display: block;
+  font-family: var(--md-code-font-family);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--ginkgo-accent);
+  border-top: 1px solid var(--gk-line);
+  padding-top: 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Accessibility and motion (design system requirements)               */
+/* ------------------------------------------------------------------ */
+
+:focus-visible {
+  outline: 2px solid var(--ginkgo-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.gk-actions a {
+  min-height: 34px;
+  line-height: 1.5;
+  display: inline-flex;
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* vertical rhythm for the landing composition */
+.gk-hero {
+  padding-top: 1.1rem;
+  margin-bottom: 2.6rem;
+}
+.gk-hero-grid {
+  align-items: center;
+  gap: 3rem;
+}
+.gk-hero .gk-lead {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}

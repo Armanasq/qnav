@@ -45,6 +45,25 @@ A \approx 1 - \frac{\theta^2}{6}, \quad B \approx \frac{1}{2} - \frac{\theta^2}{
 
 The threshold \(10^{-4}\) is chosen so that the series and the closed form agree to machine precision at the boundary. This is tighter than the default in many implementations (which use \(10^{-3}\) or ignore the issue), and it matters for covariance propagation where small-angle Jacobians appear frequently.
 
+Above the switch, \(B\) is **not** evaluated as the literal difference: \(1 - \cos\theta\) cancels catastrophically for small \(\theta\), so qnav uses the exact identity
+
+\[
+B = \frac{1 - \cos\theta}{\theta^2} = \frac{2\sin^2(\theta/2)}{\theta^2},
+\]
+
+which is accurate to rounding for every angle. The internal single-sample kernels (`qnav.attitude._scalar`) switch to the series only at \(10^{-8}\) and rely on the same identity across the band in between; conformance between the two implementations is enforced by `tests/test_scalar_kernels.py`.
+
+<figure markdown>
+![Relative error of the Rodrigues B coefficient, naive vs stable form](../assets/figures/coeff_accuracy_light.svg#only-light)
+![Relative error of the Rodrigues B coefficient, naive vs stable form](../assets/figures/coeff_accuracy_dark.svg#only-dark)
+<figcaption>Relative error of B against a numpy.longdouble reference. The
+naive difference degrades as θ shrinks — about 10⁻⁸ relative at the so3
+series switch (10⁻⁴) and up to ~10% near 10⁻⁸ — while the half-angle form
+stays at rounding level everywhere, which is what makes the narrow
+scalar-kernel series band safe. Regenerate with
+docs/.visualization_sources/fig_coeff_accuracy.py.</figcaption>
+</figure>
+
 ## Logarithm map
 
 The inverse takes a rotation matrix to its rotation vector. Three branches handle the numerical cases:
@@ -151,3 +170,4 @@ d(\mathbf{R}_1, \mathbf{R}_2) = \|\text{Log}(\mathbf{R}_1^\top \mathbf{R}_2)\|
 This is the arc length of the geodesic on SO(3) connecting the two rotations, in \([0, \pi]\). It is bi-invariant: \(d(\mathbf{Q}\mathbf{R}_1, \mathbf{Q}\mathbf{R}_2) = d(\mathbf{R}_1, \mathbf{R}_2)\) for any \(\mathbf{Q} \in \text{SO}(3)\).
 
 *Source: Solà, Quaternion.tex §SO(3); Hashim, Paper_Hashim_SUBMIT.tex. See [`formula_catalog.md`](formula_catalog.md) §3.*
+

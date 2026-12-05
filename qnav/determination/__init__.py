@@ -12,7 +12,7 @@ General N-vector Wahba solvers:
 
 - :func:`~qnav.determination.triad.triad` — 2 vectors, deterministic, fastest.
 - :func:`~qnav.determination.davenport.davenport` — optimal, robust (eigen).
-- :func:`~qnav.determination.quest.quest` — optimal, fast (Newton), exact
+- :func:`~qnav.determination.quest.quest` — optimal (Newton iteration), exact
   Davenport fallback near degeneracy.
 - :func:`~qnav.determination.svd.svd_attitude` — optimal, best diagnostics.
 - :func:`~qnav.determination.oleq.oleq` — linear least-squares formulation.

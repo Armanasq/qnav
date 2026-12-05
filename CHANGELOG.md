@@ -4,6 +4,55 @@ All notable changes to qnav are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 the policy in README.md ("Public API, versioning, and deprecation").
 
+## [Unreleased]
+
+### Added
+- TG-DCM learned-attitude adapter (`qnav.interop.tg_dcm`, extras
+  `qnav[tgdcm]`, onnxruntime >= 1.16): inference-only integration of the
+  released 6-axis GRU attitude network as an ONNX graph (exported from the
+  EMA weights with input normalization embedded and the GRU hidden state
+  exposed for streaming; equivalence with the source weights verified to
+  5.7e-7). ONNX files contain no executable code; torch is not a runtime
+  dependency. Batch and streaming inference plus a `tilt_direction` fusion
+  helper that feeds the network's yaw-invariant tilt into the estimators
+  through the standard gated update path. Verified on real data: 0.24 deg
+  tilt RMSE on the RepoIMU fixture, and a regression-pinned measured
+  caveat (input corruption bypasses innovation gating — screen network
+  inputs upstream). The TG-DCM directory retains only the model, license,
+  citation, and readme.
+- Evaluation and test performance: pytest-xdist (`-n auto`, suite 82 s ->
+  32 s wall), multiprocess dataset evaluator (`--workers`, default all
+  CPUs) with per-process BLAS pinning; environment records now carry a
+  `-dirty` suffix when generated from uncommitted changes.
+- Evaluator: `accel_tilt` vs real `accel_mag` initialization modes,
+  SHA-256 deterministic perturbation seeding, per-trial and per-collection
+  noise-config reporting, deployable defaults, heading-observability
+  labeling (`heading_observable`, `heading_reference`,
+  `heading_metric_interpretation`; aggregates over observable trials only).
+
+### Changed
+- Estimator inner loops rewired onto conformance-tested scalar fast kernels
+  (`qnav/attitude/_fast.py`): Eskf predict 2.7x, NavEskf predict 2.2x,
+  preintegration 1.9x, 1 kHz replay real-time factor 3.8x -> 7.7x (see
+  docs/design/performance.md for the measured table). Reference batch
+  implementations remain the source of mathematical truth.
+- Numerical hardening: `(1 - cos)/theta^2` coefficients now use the
+  cancellation-free `2 sin^2(theta/2)` identity (fixes up to ~10% relative
+  coefficient error just above the small-angle switch); covariance
+  re-symmetrized after every propagation/update; Kalman gain solved as a
+  linear system (no explicit S^-1).
+
+### Changed (language)
+- Evaluative adjectives removed from package prose and docs; the
+  single-sample kernel module was renamed `_scalar.py`. Published
+  algorithm names and paper titles (FLAE, SAAM, FAMC, Fast Kalman Filter)
+  are quoted as-is.
+
+### Fixed
+- mypy under NumPy 2.x typed-shape stubs (batch-reshape patterns in
+  `so3.log`, `dcm.to_quaternion*`, `euler.from_dcm`; bool/ndarray
+  inference in `noise_injection.inject_outliers`).
+
 ## [0.3.0] - 2026-07-11
 
 ### Added

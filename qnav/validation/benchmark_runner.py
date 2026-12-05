@@ -58,9 +58,12 @@ def environment() -> dict:
     import numpy as np
 
     blas = "unknown"
-    try:  # numpy >= 1.26 exposes the build config
-        cfg = np.show_config(mode="dicts")
-        blas = cfg.get("Build Dependencies", {}).get("blas", {}).get("name", "unknown")
+    try:  # numpy >= 1.26 exposes the build config (returns None on older APIs)
+        from typing import Any, cast
+
+        cfg = cast(Any, np.show_config)(mode="dicts")
+        if isinstance(cfg, dict):
+            blas = cfg.get("Build Dependencies", {}).get("blas", {}).get("name", "unknown")
     except TypeError:
         pass
     sha = "unknown"

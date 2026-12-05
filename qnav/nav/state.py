@@ -51,3 +51,22 @@ class NavState:
     def evolve(self, **changes: object) -> "NavState":
         """A copy with the given fields replaced (validation re-runs)."""
         return replace(self, **changes)  # type: ignore[arg-type]
+
+
+def _evolve_unchecked(base: NavState, q: np.ndarray, v: np.ndarray,
+                      p: np.ndarray, bg: np.ndarray | None = None,
+                      ba: np.ndarray | None = None) -> NavState:
+    """Internal: build a NavState skipping __post_init__ validation.
+
+    Only for the mechanization/estimator inner loops, whose inputs were
+    validated at the public boundary and whose quaternion is explicitly
+    normalized. Public callers must use the validating constructor.
+    """
+    obj = object.__new__(NavState)
+    object.__setattr__(obj, "q", q)
+    object.__setattr__(obj, "v", v)
+    object.__setattr__(obj, "p", p)
+    object.__setattr__(obj, "bg", base.bg if bg is None else bg)
+    object.__setattr__(obj, "ba", base.ba if ba is None else ba)
+    object.__setattr__(obj, "frame", base.frame)
+    return obj

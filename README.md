@@ -13,7 +13,7 @@ qnav is built around one premise: *convention errors are runtime errors*. Every 
 
 ## Why qnav?
 
-Attitude math has a notorious silent-bug problem. The same physical rotation can be represented as Hamilton or JPL quaternions, active or passive DCMs, ZYX or XYZ Euler angles — and **none of these choices cause a runtime error**. The error only surfaces as drift in a deployed system, often thousands of lines of code from the mixing point.
+Attitude math has a silent-bug problem. The same physical rotation can be represented as Hamilton or JPL quaternions, active or passive DCMs, ZYX or XYZ Euler angles — and **none of these choices cause a runtime error**. The error only surfaces as drift in a deployed system, often thousands of lines of code from the mixing point.
 
 qnav addresses this at the architecture level:
 
@@ -286,6 +286,44 @@ print("health:", f.health.name)
 
 Measurement models (`qnav.nav.measurements`) are modular — GNSS position/velocity with lever arms, barometric altitude, rangefinder, external attitude/pose/velocity, wheel odometry, nonholonomic constraints, ZUPT/ZARU, UWB ranges, magnetic yaw, dual-antenna heading — each with a documented frame/unit contract and a finite-difference-verified Jacobian. All fuse through one gated Joseph-form kernel with chi-square NIS gating, Huber/Cauchy/Tukey robust losses, and per-sensor quarantine (`GatePolicy`, `SensorMonitor`).
 
+### Learned attitude (TG-DCM) fused with the classical stack
+
+qnav integrates the TG-DCM 6-axis attitude network (2-layer GRU; yaw-invariant
+tilt supervision) as an optional, inference-only adapter — `pip install
+"qnav[tgdcm]"`. The runtime is an ONNX graph (exported from the released EMA
+weights with normalization embedded; ONNX files contain no executable code),
+and the network's observable output — tilt — fuses into any qnav estimator
+through the same gated update path as every physical sensor:
+
+```python
+import numpy as np
+from qnav.filters import Eskf, GatePolicy
+from qnav.interop.tg_dcm import TgDcm, default_model
+
+if default_model().exists():               # optional model file
+    tg = TgDcm.load()                      # ONNX session, CPU provider
+    f = Eskf(gyro_noise_density=0.005, nav_frame="ENU", gate=GatePolicy())
+
+    rng = np.random.default_rng(0)
+    tg.reset()                             # start of a stream
+    for _ in range(50):                    # 0.5 s static demo at 100 Hz
+        gyro = 0.002 * rng.standard_normal(3)
+        accel = np.array([0.0, 0.0, 9.81]) + 0.02 * rng.standard_normal(3)
+        q_nn = tg.step(gyro, accel, 0.01)  # streaming inference, explicit state
+        f.predict(gyro, 0.01)
+        f.update_direction(np.array([0.0, 0.0, 1.0]),
+                           TgDcm.tilt_direction(q_nn),
+                           sigma=0.03, sensor_id="tg_dcm")
+    print("NN-aided health:", f.health.name)
+```
+
+Measured on real data (`tests/test_tg_dcm.py`): 0.24° tilt RMSE on the RepoIMU
+fixture; on clean data the learned tilt outperforms gated accelerometer
+aiding by a small margin (0.21° vs 0.28°). Documented, regression-pinned caveat:
+corruption entering the *network's input* emerges as smooth bias that
+innovation gating cannot reject — screen the input stream (e.g.
+`detect_saturation`) rather than relying on the estimator gate alone.
+
 ### Magnetometer calibration
 
 ```python
@@ -312,11 +350,11 @@ assert np.std(np.linalg.norm(corrected, axis=1)) < 1e-6
 |---|---|---|
 | Exactly 2 reference vectors, no noise weighting needed | `triad` | O(1), deterministic, closes analytically |
 | ≥ 2 vectors, weighted, real-time embedded | `quest` | Newton iteration on the characteristic polynomial |
-| ≥ 2 vectors, fastest optimal solver | `flae` | Quartic characteristic polynomial; companion roots + Newton polish |
-| ≥ 2 vectors, batch, numerical robustness paramount | `svd` | SVD-based; handles near-degenerate configs gracefully |
+| ≥ 2 vectors, lowest per-solve cost among the optimal solvers | `flae` | Quartic characteristic polynomial; companion roots + Newton polish |
+| ≥ 2 vectors, batch, near-degenerate observation geometry | `svd` | SVD-based; defined behavior at rank deficiency |
 | Online alignment with N vectors and covariance output | `davenport` | Full 4×4 eigensystem; straightforward to extend |
 | Overdetermined system, stacked observations | `oleq` | Left/right matrix accumulation; no eigendecomposition |
-| Acc+mag pair, maximum throughput (batched) | `saam` | One square root; closed form; vectorized; no dip angle needed |
+| Acc+mag pair, batched throughput | `saam` | One square root; closed form; vectorized; no dip angle needed |
 | Acc+mag pair, degeneracy diagnostics | `famc` | Analytic Davenport elimination; pivots expose collinearity |
 | Acc+mag pair, magnetically hostile environment | `fqa` | Factored form: magnetic disturbance provably cannot affect tilt |
 
@@ -330,11 +368,11 @@ assert np.std(np.linalg.norm(corrected, axis=1)) < 1e-6
 | `MahonyFilter` | q + integral bias | integral (not statistical) | ✗ | Low-resource embedded; PI tuning is intuitive |
 | `MadgwickStyleFilter` | q | ✗ | ✗ | Single gain β; good default for slowly-moving platforms |
 | `AquaFilter` | q | ✗ | ✗ | Magnetic disturbances must not touch roll/pitch (structural decoupling) |
-| `FouratiFilter` | q | ✗ | ✗ | Fast transients; observability-scaled LM corrections |
+| `FouratiFilter` | q | ✗ | ✗ | Transient motion; observability-scaled LM corrections |
 | `RoleqFilter` | q | ✗ | ✗ | Zero tuning; linear fixed-point correction |
 | `FastKalmanFilter` | q ∈ ℝ⁴ | ✗ | 4×4 P | Cheapest covariance-bearing option; algebraic measurements |
 | `QuaternionEkf` | q (total state) | ✗ | Total-state P | When you need uncertainty without bias state |
-| `Eskf` | q + gyro bias δθ∈ℝ⁶ | ✓ statistical | Error-state 6×6 P | Production; use when you need NEES-consistent uncertainty |
+| `Eskf` | q + gyro bias δθ∈ℝ⁶ | ✓ statistical | Error-state 6×6 P | Use when you need NEES-consistent uncertainty |
 | `UkfAttitude` | q, 3×3 tangent P | ✗ | Error-state 3×3 P | Initial uncertainty > 20°; no linearization in updates |
 
 `Eskf` is the only filter whose covariance has a documented, tested statistical meaning (right/local tangent, NEES bounds verified by Monte-Carlo in the test suite). `UkfAttitude` recovers from a 115° initial error — verified in the test suite — where ESKF linearization fails.

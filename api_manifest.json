@@ -317,7 +317,8 @@
     "stability": "provisional",
     "symbols": [
       "datasets",
-      "scipy_rotation"
+      "scipy_rotation",
+      "tg_dcm"
     ]
   },
   "qnav.calibration": {

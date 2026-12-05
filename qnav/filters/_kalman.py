@@ -84,10 +84,12 @@ def gated_joseph_update(
         S = H @ est.P @ H.T + R
 
     n = est.P.shape[0]
-    K = est.P @ H.T @ np.linalg.solve(S, np.eye(m))
+    # K = P Hᵀ S⁻¹ solved as a linear system (S symmetric): no explicit inverse
+    K = np.linalg.solve(S, H @ est.P).T
     dx = K @ innov
     IKH = np.eye(n) - K @ H
-    est.P = IKH @ est.P @ IKH.T + K @ R @ K.T
+    P = IKH @ est.P @ IKH.T + K @ R @ K.T
+    est.P = 0.5 * (P + P.T)     # Joseph form is symmetric up to FP drift
     inject(dx)
 
     return est._record_update(UpdateResult(
