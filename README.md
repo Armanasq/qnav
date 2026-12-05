@@ -417,3 +417,23 @@ The mathematical foundation traces to seven primary sources archived in `__data/
 5. **Parwana & Kothari** — *Quaternions and Attitude Representation* — kinematics, double-cover, MRP
 6. **NIMA TR8350.2** — WGS-84 defining parameters
 7. **Markley & Crassidis** — *Fundamentals of Spacecraft Attitude Determination and Control* — Wahba problem, QUEST, covariance
+
+## Author and maintainer
+
+**Arman Asgharpoor Golroudbari**
+
+[ORCID](https://orcid.org/0000-0001-6271-4533) · [Google Scholar](https://scholar.google.com/citations?user=IlAgF9UAAAAJ) · [Academic website](https://armanasq.github.io/) · [GitHub](https://github.com/Armanasq) · [Academic email](mailto:A.Asgharpoor@ut.ac.ir)
+
+## Citation
+
+Cite the library revision used in your work. The collective attribution in the package metadata and MIT licence remains applicable. Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
+
+```bibtex
+@software{asgharpoor2026qnav,
+  author = {Asgharpoor Golroudbari, Arman and {qnav contributors}},
+  title = {{qnav: Convention-safe attitude, heading, frame-transform, and navigation mathematics}},
+  year = {2026},
+  url = {https://github.com/Armanasq/qnav},
+  note = {Computer software; specify the revision used}
+}
+```

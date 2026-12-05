@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it and identify the exact revision used."
+title: "qnav: Convention-safe attitude, heading, frame-transform, and navigation mathematics"
+type: software
+authors:
+  - family-names: "Asgharpoor Golroudbari"
+    given-names: "Arman"
+    orcid: "https://orcid.org/0000-0001-6271-4533"
+  - name: "qnav contributors"
+repository-code: "https://github.com/Armanasq/qnav"
+url: "https://github.com/Armanasq/qnav"
+license: MIT
