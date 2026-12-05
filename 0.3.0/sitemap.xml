@@ -53,6 +53,10 @@
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/api/interop/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
          <loc>https://armanasq.github.io/qnav/0.3.0/api/jacobians/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
@@ -62,6 +66,10 @@
     </url>
     <url>
          <loc>https://armanasq.github.io/qnav/0.3.0/api/metrics/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/api/nav/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
@@ -81,11 +89,35 @@
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/api/validation/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
          <loc>https://armanasq.github.io/qnav/0.3.0/design/api_principles/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
          <loc>https://armanasq.github.io/qnav/0.3.0/design/performance/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/guides/estimators/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/guides/interop/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/guides/navigation/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/guides/timing/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/guides/validation/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
@@ -118,6 +150,22 @@
     </url>
     <url>
          <loc>https://armanasq.github.io/qnav/0.3.0/math/so3/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/tutorials/attitude_on_real_data/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/tutorials/gnss_outage/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/tutorials/ingest_raw_imu/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://armanasq.github.io/qnav/0.3.0/tutorials/noise_identification/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
 </urlset>

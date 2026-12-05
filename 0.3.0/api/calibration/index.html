@@ -22,7 +22,7 @@
         
       
       
-      <link rel="icon" href="../../assets/images/favicon.png">
+      <link rel="icon" href="../../assets/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
@@ -48,14 +48,16 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"IBM Plex Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/ginkgoq.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -73,7 +75,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -104,8 +106,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="qnav" class="md-header__button md-logo" aria-label="qnav" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <img src="../../assets/favicon.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -135,20 +136,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
   
@@ -288,6 +289,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../tutorials/attitude_on_real_data/" class="md-tabs__link">
+          
+  
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/estimators/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../math/quaternions/" class="md-tabs__link">
           
   
@@ -372,8 +413,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="qnav" class="md-nav__button md-logo" aria-label="qnav" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <img src="../../assets/favicon.svg" alt="logo">
 
     </a>
     qnav
@@ -506,7 +546,7 @@
   <span class="md-ellipsis">
     
   
-    Math
+    Tutorials
   
 
     
@@ -519,6 +559,380 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/attitude_on_real_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attitude on a Real Recording
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/ingest_raw_imu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingesting Raw IMU Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/noise_identification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Noise Identification & Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/gnss_outage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESKF Through a GNSS Outage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/estimators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estimator Contracts & Robustness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inertial Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensor Timing & Fusion Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Data Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/interop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -781,10 +1195,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -802,8 +1216,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -901,10 +1315,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
             
   
   
@@ -922,8 +1336,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1447,6 +1861,118 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#calibrationobservability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration.observability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="calibration.observability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qnav.calibration.observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        observability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibrationtime_offset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration.time_offset
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="calibration.time_offset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qnav.calibration.time_offset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_offset
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibrationtemperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration.temperature
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="calibration.temperature">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qnav.calibration.temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        temperature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibrationlever_arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration.lever_arm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="calibration.lever_arm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qnav.calibration.lever_arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lever_arm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1471,6 +1997,90 @@
     
   
     determination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nav/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nav
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    interop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    validation
   
 
     
@@ -1758,6 +2368,118 @@
     <span class="md-ellipsis">
       
         frame_alignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibrationobservability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration.observability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="calibration.observability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qnav.calibration.observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        observability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibrationtime_offset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration.time_offset
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="calibration.time_offset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qnav.calibration.time_offset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_offset
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibrationtemperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration.temperature
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="calibration.temperature">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qnav.calibration.temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        temperature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibrationlever_arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration.lever_arm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="calibration.lever_arm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qnav.calibration.lever_arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lever_arm
       
     </span>
   </a>
@@ -2844,6 +3566,961 @@ rate-magnitude weights.</p>
 </span><span id="qnav.calibration.frame_alignment.align_gyro_to_body--source--__span-0-59"><a id="qnav.calibration.frame_alignment.align_gyro_to_body--source--__codelineno-0-59" name="qnav.calibration.frame_alignment.align_gyro_to_body--source--__codelineno-0-59"></a>    <span class="k">if</span> <span class="n">keep</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
 </span><span id="qnav.calibration.frame_alignment.align_gyro_to_body--source--__span-0-60"><a id="qnav.calibration.frame_alignment.align_gyro_to_body--source--__codelineno-0-60" name="qnav.calibration.frame_alignment.align_gyro_to_body--source--__codelineno-0-60"></a>        <span class="k">raise</span> <span class="n">CalibrationError</span><span class="p">(</span><span class="s2">"too few high-rate samples for gyro alignment"</span><span class="p">)</span>
 </span><span id="qnav.calibration.frame_alignment.align_gyro_to_body--source--__span-0-61"><a id="qnav.calibration.frame_alignment.align_gyro_to_body--source--__codelineno-0-61" name="qnav.calibration.frame_alignment.align_gyro_to_body--source--__codelineno-0-61"></a>    <span class="k">return</span> <span class="n">align_from_vector_pairs</span><span class="p">(</span><span class="n">wb</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">ws</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">n</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="calibrationobservability">calibration.observability<a class="headerlink" href="#calibrationobservability" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="qnav.calibration.observability" class="doc doc-heading">
+            <span class="doc doc-object-name doc-module-name">qnav.calibration.observability</span>
+
+
+<a href="#qnav.calibration.observability" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <p>Observability diagnostics for least-squares calibration problems.</p>
+<p>Every qnav calibration routine that solves a linear(ized) least-squares
+problem can report <em>how well</em> the data constrained the parameters — not just
+the point estimate. The assessment is based on the singular values of the
+stacked Jacobian: the condition number and the smallest singular value
+(normalized per sample) grade the excitation.</p>
+<p>Statuses (thresholds documented, tested at their boundaries):</p>
+<ul>
+<li><code>OBSERVABLE</code>: cond &lt; 1e3 and normalized smallest singular value &gt; 1e-6</li>
+<li><code>WEAKLY_OBSERVABLE</code>: rank-complete but ill-conditioned (cond &gt;= 1e3)</li>
+<li><code>UNOBSERVABLE</code>: numerically rank-deficient — some parameter direction
+  received (near-)zero excitation; its estimate is meaningless</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<h4 id="qnav.calibration.observability-classes">Classes<a href="#qnav.calibration.observability-classes" class="headerlink" title="Permanent link">&para;</a></h4>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h5 id="qnav.calibration.observability.ObservabilityReport" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ObservabilityReport</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#qnav.calibration.observability.ObservabilityReport" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Excitation grading of one least-squares calibration problem.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>qnav/calibration/observability.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-50">50</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-38"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-38" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-38"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-39"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-39" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-39"></a><span class="k">class</span><span class="w"> </span><span class="nc">ObservabilityReport</span><span class="p">:</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-40"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-40" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-40"></a><span class="w">    </span><span class="sd">"""Excitation grading of one least-squares calibration problem."""</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-41"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-41" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-41"></a>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-42"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-42" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-42"></a>    <span class="n">status</span><span class="p">:</span> <span class="n">Observability</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-43"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-43" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-43"></a>    <span class="n">condition_number</span><span class="p">:</span> <span class="nb">float</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-44"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-44" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-44"></a>    <span class="c1">#: smallest singular value / (largest singular value) — rank margin</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-45"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-45" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-45"></a>    <span class="n">rank_margin</span><span class="p">:</span> <span class="nb">float</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-46"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-46" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-46"></a>    <span class="c1">#: smallest singular value scaled by sqrt(N) — per-sample excitation</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-47"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-47" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-47"></a>    <span class="n">excitation</span><span class="p">:</span> <span class="nb">float</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-48"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-48" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-48"></a>    <span class="n">singular_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-49"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-49" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-49"></a>    <span class="c1">#: unit parameter-space direction with the least excitation</span>
+</span><span id="qnav.calibration.observability.ObservabilityReport--source--__span-0-50"><a id="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-50" name="qnav.calibration.observability.ObservabilityReport--source--__codelineno-0-50"></a>    <span class="n">weakest_direction</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+</span></code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+<h4 id="qnav.calibration.observability-functions">Functions:<a href="#qnav.calibration.observability-functions" class="headerlink" title="Permanent link">&para;</a></h4>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="qnav.calibration.observability.assess_least_squares" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">assess_least_squares</span>
+
+
+<a href="#qnav.calibration.observability.assess_least_squares" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">assess_least_squares</span><span class="p">(</span><span class="n">J</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObservabilityReport</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Grade the excitation of a stacked LSQ Jacobian <code>J</code> (N x P, N &gt;= 1).</p>
+<p>Rows are (linearized) measurement equations, columns are parameters.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>qnav/calibration/observability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#qnav.calibration.observability.assess_least_squares--source--__codelineno-0-80">80</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-53"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-53" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-53"></a><span class="k">def</span><span class="w"> </span><span class="nf">assess_least_squares</span><span class="p">(</span><span class="n">J</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObservabilityReport</span><span class="p">:</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-54"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-54" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-54"></a><span class="w">    </span><span class="sd">"""Grade the excitation of a stacked LSQ Jacobian ``J`` (N x P, N &gt;= 1).</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-55"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-55" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-55"></a>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-56"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-56" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-56"></a><span class="sd">    Rows are (linearized) measurement equations, columns are parameters.</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-57"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-57" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-57"></a><span class="sd">    """</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-58"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-58" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-58"></a>    <span class="n">J</span> <span class="o">=</span> <span class="n">ensure_finite</span><span class="p">(</span><span class="n">J</span><span class="p">,</span> <span class="s2">"J"</span><span class="p">)</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-59"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-59" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-59"></a>    <span class="k">if</span> <span class="n">J</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">J</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-60"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-60" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-60"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"J must be a 2-D stacked Jacobian, got shape </span><span class="si">{</span><span class="n">J</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-61"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-61" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-61"></a>    <span class="n">U</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">J</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-62"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-62" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-62"></a>    <span class="n">s_max</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-63"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-63" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-63"></a>    <span class="n">s_min</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-64"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-64" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-64"></a>    <span class="n">rank_margin</span> <span class="o">=</span> <span class="n">s_min</span> <span class="o">/</span> <span class="n">s_max</span> <span class="k">if</span> <span class="n">s_max</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-65"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-65" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-65"></a>    <span class="n">cond</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="k">if</span> <span class="n">s_min</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">s_max</span> <span class="o">/</span> <span class="n">s_min</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-66"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-66" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-66"></a>    <span class="n">excitation</span> <span class="o">=</span> <span class="n">s_min</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">J</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-67"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-67" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-67"></a>    <span class="k">if</span> <span class="n">J</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">J</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="n">rank_margin</span> <span class="o">&lt;</span> <span class="n">_RANK_TOL</span><span class="p">:</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-68"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-68" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-68"></a>        <span class="n">status</span> <span class="o">=</span> <span class="n">Observability</span><span class="o">.</span><span class="n">UNOBSERVABLE</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-69"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-69" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-69"></a>    <span class="k">elif</span> <span class="n">cond</span> <span class="o">&gt;=</span> <span class="n">_COND_WEAK</span><span class="p">:</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-70"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-70" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-70"></a>        <span class="n">status</span> <span class="o">=</span> <span class="n">Observability</span><span class="o">.</span><span class="n">WEAKLY_OBSERVABLE</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-71"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-71" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-71"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-72"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-72" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-72"></a>        <span class="n">status</span> <span class="o">=</span> <span class="n">Observability</span><span class="o">.</span><span class="n">OBSERVABLE</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-73"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-73" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-73"></a>    <span class="k">return</span> <span class="n">ObservabilityReport</span><span class="p">(</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-74"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-74" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-74"></a>        <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-75"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-75" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-75"></a>        <span class="n">condition_number</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">cond</span><span class="p">),</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-76"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-76" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-76"></a>        <span class="n">rank_margin</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">rank_margin</span><span class="p">),</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-77"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-77" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-77"></a>        <span class="n">excitation</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">excitation</span><span class="p">),</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-78"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-78" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-78"></a>        <span class="n">singular_values</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-79"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-79" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-79"></a>        <span class="n">weakest_direction</span><span class="o">=</span><span class="n">Vt</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span>
+</span><span id="qnav.calibration.observability.assess_least_squares--source--__span-0-80"><a id="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-80" name="qnav.calibration.observability.assess_least_squares--source--__codelineno-0-80"></a>    <span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="calibrationtime_offset">calibration.time_offset<a class="headerlink" href="#calibrationtime_offset" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="qnav.calibration.time_offset" class="doc doc-heading">
+            <span class="doc doc-object-name doc-module-name">qnav.calibration.time_offset</span>
+
+
+<a href="#qnav.calibration.time_offset" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <p>Sensor time-offset estimation by normalized cross-correlation.</p>
+<p>Estimates the constant clock offset between two sensors observing the same
+motion (e.g. gyro rate magnitude vs. differentiated external orientation,
+or two IMUs on the same rigid body). Signals are resampled to a common
+uniform grid, mean-removed, cross-correlated, and the peak is refined by
+parabolic interpolation — resolution is not limited to the grid spacing.</p>
+<p>The result carries a peak-correlation quality metric; a low peak means the
+signals do not share enough excitation and the offset is not trustworthy
+(the estimate is still returned, the caller decides using <code>reliable</code>).</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<h4 id="qnav.calibration.time_offset-classes">Classes<a href="#qnav.calibration.time_offset-classes" class="headerlink" title="Permanent link">&para;</a></h4>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h5 id="qnav.calibration.time_offset.TimeOffsetEstimate" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">TimeOffsetEstimate</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#qnav.calibration.time_offset.TimeOffsetEstimate" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p><code>t_b + offset ≈ t_a</code>: add <code>offset</code> to B's stamps to align with A.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>qnav/calibration/time_offset.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__span-0-25"><a id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-25" name="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-25"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__span-0-26"><a id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-26" name="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">TimeOffsetEstimate</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__span-0-27"><a id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-27" name="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-27"></a><span class="w">    </span><span class="sd">"""``t_b + offset ≈ t_a``: add ``offset`` to B's stamps to align with A."""</span>
+</span><span id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__span-0-28"><a id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-28" name="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-28"></a>
+</span><span id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__span-0-29"><a id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-29" name="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-29"></a>    <span class="n">offset</span><span class="p">:</span> <span class="nb">float</span>
+</span><span id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__span-0-30"><a id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-30" name="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-30"></a>    <span class="n">peak_correlation</span><span class="p">:</span> <span class="nb">float</span>   <span class="c1">#: normalized, in [-1, 1]</span>
+</span><span id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__span-0-31"><a id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-31" name="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-31"></a>    <span class="n">reliable</span><span class="p">:</span> <span class="nb">bool</span>            <span class="c1">#: peak_correlation &gt;= min_correlation</span>
+</span><span id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__span-0-32"><a id="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-32" name="qnav.calibration.time_offset.TimeOffsetEstimate--source--__codelineno-0-32"></a>    <span class="n">grid_dt</span><span class="p">:</span> <span class="nb">float</span>
+</span></code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+<h4 id="qnav.calibration.time_offset-functions">Functions:<a href="#qnav.calibration.time_offset-functions" class="headerlink" title="Permanent link">&para;</a></h4>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="qnav.calibration.time_offset.estimate_time_offset" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">estimate_time_offset</span>
+
+
+<a href="#qnav.calibration.time_offset.estimate_time_offset" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">estimate_time_offset</span><span class="p">(</span><span class="n">t_a</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">x_a</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">t_b</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">x_b</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">grid_dt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">min_correlation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TimeOffsetEstimate</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Estimate the clock offset of stream B relative to stream A.</p>
+<p><code>x_a</code>/<code>x_b</code> are scalar excitation signals (e.g. <code>|omega|</code>) sampled
+at <code>t_a</code>/<code>t_b</code> [s]. <code>max_offset</code> bounds the search; <code>grid_dt</code>
+defaults to the finer of the two median sample intervals.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>qnav/calibration/time_offset.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-35"> 35</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-36"> 36</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-37"> 37</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-38"> 38</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-39"> 39</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-40"> 40</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-41"> 41</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-42"> 42</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-43"> 43</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-44"> 44</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-45"> 45</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-46"> 46</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-47"> 47</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-48"> 48</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-49"> 49</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-50"> 50</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-51"> 51</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-52"> 52</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-53"> 53</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-54"> 54</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-55"> 55</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-56"> 56</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-57"> 57</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-58"> 58</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-59"> 59</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-60"> 60</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-61"> 61</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-62"> 62</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-63"> 63</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-64"> 64</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-65"> 65</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-66"> 66</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-67"> 67</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-68"> 68</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-69"> 69</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-70"> 70</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-71"> 71</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-72"> 72</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-103">103</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-35"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-35" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-35"></a><span class="k">def</span><span class="w"> </span><span class="nf">estimate_time_offset</span><span class="p">(</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-36"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-36" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-36"></a>    <span class="n">t_a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">x_a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-37"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-37" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-37"></a>    <span class="n">t_b</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">x_b</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-38"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-38" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-38"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-39"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-39" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-39"></a>    <span class="n">max_offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-40"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-40" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-40"></a>    <span class="n">grid_dt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-41"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-41" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-41"></a>    <span class="n">min_correlation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-42"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-42" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-42"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TimeOffsetEstimate</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-43"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-43" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-43"></a><span class="w">    </span><span class="sd">"""Estimate the clock offset of stream B relative to stream A.</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-44"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-44" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-44"></a>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-45"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-45" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-45"></a><span class="sd">    ``x_a``/``x_b`` are scalar excitation signals (e.g. ``|omega|``) sampled</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-46"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-46" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-46"></a><span class="sd">    at ``t_a``/``t_b`` [s]. ``max_offset`` bounds the search; ``grid_dt``</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-47"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-47" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-47"></a><span class="sd">    defaults to the finer of the two median sample intervals.</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-48"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-48" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-48"></a><span class="sd">    """</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-49"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-49" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-49"></a>    <span class="n">t_a</span> <span class="o">=</span> <span class="n">ensure_monotonic</span><span class="p">(</span><span class="n">ensure_finite</span><span class="p">(</span><span class="n">t_a</span><span class="p">,</span> <span class="s2">"t_a"</span><span class="p">),</span> <span class="s2">"t_a"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-50"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-50" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-50"></a>    <span class="n">t_b</span> <span class="o">=</span> <span class="n">ensure_monotonic</span><span class="p">(</span><span class="n">ensure_finite</span><span class="p">(</span><span class="n">t_b</span><span class="p">,</span> <span class="s2">"t_b"</span><span class="p">),</span> <span class="s2">"t_b"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-51"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-51" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-51"></a>    <span class="n">x_a</span> <span class="o">=</span> <span class="n">ensure_finite</span><span class="p">(</span><span class="n">x_a</span><span class="p">,</span> <span class="s2">"x_a"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-52"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-52" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-52"></a>    <span class="n">x_b</span> <span class="o">=</span> <span class="n">ensure_finite</span><span class="p">(</span><span class="n">x_b</span><span class="p">,</span> <span class="s2">"x_b"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-53"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-53" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-53"></a>    <span class="k">if</span> <span class="n">t_a</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">x_a</span><span class="o">.</span><span class="n">shape</span> <span class="ow">or</span> <span class="n">t_b</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">x_b</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-54"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-54" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-54"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"time and signal arrays must have matching shapes"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-55"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-55" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-55"></a>    <span class="k">if</span> <span class="n">t_a</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="mi">8</span> <span class="ow">or</span> <span class="n">t_b</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="mi">8</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-56"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-56" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-56"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least 8 samples per stream"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-57"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-57" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-57"></a>    <span class="n">max_offset</span> <span class="o">=</span> <span class="n">ensure_positive</span><span class="p">(</span><span class="n">max_offset</span><span class="p">,</span> <span class="s2">"max_offset"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-58"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-58" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-58"></a>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-59"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-59" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-59"></a>    <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">x_a</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span> <span class="ow">or</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">x_b</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-60"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-60" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-60"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"signals have (near-)zero variance: no excitation"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-61"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-61" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-61"></a>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-62"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-62" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-62"></a>    <span class="k">if</span> <span class="n">grid_dt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-63"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-63" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-63"></a>        <span class="n">grid_dt</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t_a</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t_b</span><span class="p">))))</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-64"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-64" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-64"></a>    <span class="n">grid_dt</span> <span class="o">=</span> <span class="n">ensure_positive</span><span class="p">(</span><span class="n">grid_dt</span><span class="p">,</span> <span class="s2">"grid_dt"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-65"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-65" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-65"></a>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-66"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-66" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-66"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">t_a</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t_b</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="n">max_offset</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-67"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-67" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-67"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">t_a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">t_b</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="n">max_offset</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-68"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-68" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-68"></a>    <span class="k">if</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">grid_dt</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-69"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-69" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-69"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"streams do not overlap enough for correlation"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-70"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-70" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-70"></a>    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">grid_dt</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-71"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-71" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-71"></a>    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">t_a</span><span class="p">,</span> <span class="n">x_a</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-72"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-72" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-72"></a>    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">t_b</span><span class="p">,</span> <span class="n">x_b</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-73"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-73" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-73"></a>    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-74"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-74" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-74"></a>    <span class="n">b</span> <span class="o">=</span> <span class="n">b</span> <span class="o">-</span> <span class="n">b</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-75"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-75" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-75"></a>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-76"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-76" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-76"></a>    <span class="n">max_lag</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">max_offset</span> <span class="o">/</span> <span class="n">grid_dt</span><span class="p">))</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-77"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-77" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-77"></a>    <span class="n">lags</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">max_lag</span><span class="p">,</span> <span class="n">max_lag</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-78"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-78" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-78"></a>    <span class="n">corr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">lags</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-79"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-79" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-79"></a>    <span class="n">denom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">b</span><span class="p">))</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-80"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-80" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-80"></a>    <span class="k">if</span> <span class="n">denom</span> <span class="o">&lt;</span> <span class="mf">1e-300</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-81"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-81" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-81"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"signals have (near-)zero variance: no excitation"</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-82"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-82" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-82"></a>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lags</span><span class="p">):</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-83"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-83" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-83"></a>        <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-84"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-84" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-84"></a>            <span class="n">corr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">m</span><span class="p">:]</span> <span class="o">*</span> <span class="n">b</span><span class="p">[:</span> <span class="n">b</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="n">m</span><span class="p">])</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-85"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-85" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-85"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-86"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-86" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-86"></a>            <span class="n">corr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">a</span><span class="p">[:</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="o">-</span><span class="n">m</span><span class="p">:])</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-87"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-87" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-87"></a>    <span class="n">corr</span> <span class="o">/=</span> <span class="n">denom</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-88"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-88" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-88"></a>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-89"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-89" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-89"></a>    <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">corr</span><span class="p">))</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-90"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-90" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-90"></a>    <span class="n">peak</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">corr</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-91"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-91" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-91"></a>    <span class="c1"># parabolic sub-sample refinement (guard the window edges)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-92"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-92" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-92"></a>    <span class="n">lag</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">lags</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-93"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-93" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-93"></a>    <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">lags</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-94"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-94" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-94"></a>        <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y2</span> <span class="o">=</span> <span class="n">corr</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">corr</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">corr</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-95"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-95" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-95"></a>        <span class="n">d</span> <span class="o">=</span> <span class="n">y0</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">y2</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-96"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-96" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-96"></a>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-15</span><span class="p">:</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-97"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-97" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-97"></a>            <span class="n">lag</span> <span class="o">+=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">float</span><span class="p">((</span><span class="n">y0</span> <span class="o">-</span> <span class="n">y2</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span><span class="p">)</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-98"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-98" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-98"></a>    <span class="c1"># positive lag means B lags A by lag*grid_dt: t_b + offset aligns to t_a</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-99"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-99" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-99"></a>    <span class="n">offset</span> <span class="o">=</span> <span class="n">lag</span> <span class="o">*</span> <span class="n">grid_dt</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-100"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-100" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-100"></a>    <span class="k">return</span> <span class="n">TimeOffsetEstimate</span><span class="p">(</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-101"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-101" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-101"></a>        <span class="n">offset</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">offset</span><span class="p">),</span> <span class="n">peak_correlation</span><span class="o">=</span><span class="n">peak</span><span class="p">,</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-102"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-102" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-102"></a>        <span class="n">reliable</span><span class="o">=</span><span class="n">peak</span> <span class="o">&gt;=</span> <span class="n">min_correlation</span><span class="p">,</span> <span class="n">grid_dt</span><span class="o">=</span><span class="n">grid_dt</span><span class="p">,</span>
+</span><span id="qnav.calibration.time_offset.estimate_time_offset--source--__span-0-103"><a id="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-103" name="qnav.calibration.time_offset.estimate_time_offset--source--__codelineno-0-103"></a>    <span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="calibrationtemperature">calibration.temperature<a class="headerlink" href="#calibrationtemperature" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="qnav.calibration.temperature" class="doc doc-heading">
+            <span class="doc doc-object-name doc-module-name">qnav.calibration.temperature</span>
+
+
+<a href="#qnav.calibration.temperature" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <p>Temperature-dependent IMU bias calibration.</p>
+<p>Fits <code>b(T) = c0 + c1 (T − T_ref) + ... + ck (T − T_ref)^k</code> per axis from
+(temperature, bias) observations — e.g. static bias estimates collected
+during a thermal soak. Returns the coefficients, their covariance (from the
+LSQ normal equations and the residual variance), and an observability
+report: without sufficient temperature <em>range</em>, higher-order coefficients
+are unobservable and the fit refuses to activate them silently.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<h4 id="qnav.calibration.temperature-classes">Classes<a href="#qnav.calibration.temperature-classes" class="headerlink" title="Permanent link">&para;</a></h4>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h5 id="qnav.calibration.temperature.TemperatureBiasModel" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">TemperatureBiasModel</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#qnav.calibration.temperature.TemperatureBiasModel" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Per-axis polynomial bias model <code>b(T) = Σ coeffs[k] (T − T_ref)^k</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>qnav/calibration/temperature.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-42">42</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-28"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-28" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-28"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-29"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-29" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-29"></a><span class="k">class</span><span class="w"> </span><span class="nc">TemperatureBiasModel</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-30"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-30" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-30"></a><span class="w">    </span><span class="sd">"""Per-axis polynomial bias model ``b(T) = Σ coeffs[k] (T − T_ref)^k``."""</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-31"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-31" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-31"></a>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-32"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-32" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-32"></a>    <span class="n">coeffs</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>            <span class="c1">#: (order+1, n_axes)</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-33"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-33" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-33"></a>    <span class="n">t_ref</span><span class="p">:</span> <span class="nb">float</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-34"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-34" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-34"></a>    <span class="n">covariance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>        <span class="c1">#: (order+1, order+1), shared across axes</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-35"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-35" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-35"></a>    <span class="n">rms_residual</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>      <span class="c1">#: per-axis [bias units]</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-36"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-36" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-36"></a>    <span class="n">observability</span><span class="p">:</span> <span class="n">ObservabilityReport</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-37"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-37" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-37"></a>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-38"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-38" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-38"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">temperature</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-39"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-39" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-39"></a><span class="w">        </span><span class="sd">"""Bias at ``temperature`` [same units as the fit], shape (..., n_axes)."""</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-40"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-40" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-40"></a>        <span class="n">dT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t_ref</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-41"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-41" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-41"></a>        <span class="n">powers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">dT</span><span class="o">**</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel--source--__span-0-42"><a id="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-42" name="qnav.calibration.temperature.TemperatureBiasModel--source--__codelineno-0-42"></a>        <span class="k">return</span> <span class="n">powers</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span>
+</span></code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+<h6 id="qnav.calibration.temperature.TemperatureBiasModel-functions">Methods:<a href="#qnav.calibration.temperature.TemperatureBiasModel-functions" class="headerlink" title="Permanent link">&para;</a></h6>
+
+<div class="doc doc-object doc-function">
+
+
+<h7 id="qnav.calibration.temperature.TemperatureBiasModel.predict" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">predict</span>
+
+
+<a href="#qnav.calibration.temperature.TemperatureBiasModel.predict" class="headerlink" title="Permanent link">&para;</a></h7>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">predict</span><span class="p">(</span><span class="n">temperature</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bias at <code>temperature</code> [same units as the fit], shape (..., n_axes).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>qnav/calibration/temperature.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-42">42</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__span-0-38"><a id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-38" name="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-38"></a><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">temperature</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__span-0-39"><a id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-39" name="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-39"></a><span class="w">    </span><span class="sd">"""Bias at ``temperature`` [same units as the fit], shape (..., n_axes)."""</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__span-0-40"><a id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-40" name="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-40"></a>    <span class="n">dT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t_ref</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__span-0-41"><a id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-41" name="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-41"></a>    <span class="n">powers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">dT</span><span class="o">**</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__span-0-42"><a id="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-42" name="qnav.calibration.temperature.TemperatureBiasModel.predict--source--__codelineno-0-42"></a>    <span class="k">return</span> <span class="n">powers</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+<h4 id="qnav.calibration.temperature-functions">Functions:<a href="#qnav.calibration.temperature-functions" class="headerlink" title="Permanent link">&para;</a></h4>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="qnav.calibration.temperature.fit_temperature_bias" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">fit_temperature_bias</span>
+
+
+<a href="#qnav.calibration.temperature.fit_temperature_bias" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">fit_temperature_bias</span><span class="p">(</span><span class="n">temperatures</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">biases</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">t_ref</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TemperatureBiasModel</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Fit the polynomial bias-vs-temperature model.</p>
+<p><code>temperatures</code>: (N,) [degC or K, caller's choice, used consistently];
+<code>biases</code>: (N, n_axes). Raises :class:<code>CalibrationError</code> when the
+temperature excitation cannot support the requested order (rank-deficient
+Vandermonde) instead of returning garbage coefficients.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>qnav/calibration/temperature.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-92">92</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-45"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-45" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-45"></a><span class="k">def</span><span class="w"> </span><span class="nf">fit_temperature_bias</span><span class="p">(</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-46"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-46" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-46"></a>    <span class="n">temperatures</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-47"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-47" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-47"></a>    <span class="n">biases</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-48"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-48" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-48"></a>    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-49"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-49" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-49"></a>    <span class="n">t_ref</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-50"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-50" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-50"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TemperatureBiasModel</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-51"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-51" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-51"></a><span class="w">    </span><span class="sd">"""Fit the polynomial bias-vs-temperature model.</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-52"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-52" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-52"></a>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-53"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-53" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-53"></a><span class="sd">    ``temperatures``: (N,) [degC or K, caller's choice, used consistently];</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-54"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-54" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-54"></a><span class="sd">    ``biases``: (N, n_axes). Raises :class:`CalibrationError` when the</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-55"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-55" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-55"></a><span class="sd">    temperature excitation cannot support the requested order (rank-deficient</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-56"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-56" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-56"></a><span class="sd">    Vandermonde) instead of returning garbage coefficients.</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-57"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-57" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-57"></a><span class="sd">    """</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-58"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-58" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-58"></a>    <span class="n">T</span> <span class="o">=</span> <span class="n">ensure_finite</span><span class="p">(</span><span class="n">temperatures</span><span class="p">,</span> <span class="s2">"temperatures"</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-59"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-59" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-59"></a>    <span class="n">B</span> <span class="o">=</span> <span class="n">ensure_finite</span><span class="p">(</span><span class="n">biases</span><span class="p">,</span> <span class="s2">"biases"</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-60"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-60" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-60"></a>    <span class="k">if</span> <span class="n">T</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-61"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-61" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-61"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"temperatures must be 1-D, got shape </span><span class="si">{</span><span class="n">T</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-62"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-62" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-62"></a>    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-63"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-63" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-63"></a>    <span class="k">if</span> <span class="n">B</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">T</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-64"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-64" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-64"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"temperatures and biases must have the same length"</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-65"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-65" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-65"></a>    <span class="k">if</span> <span class="n">order</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-66"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-66" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-66"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"order must be &gt;= 0"</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-67"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-67" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-67"></a>    <span class="k">if</span> <span class="n">T</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="n">order</span> <span class="o">+</span> <span class="mi">2</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-68"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-68" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-68"></a>        <span class="k">raise</span> <span class="n">CalibrationError</span><span class="p">(</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-69"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-69" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-69"></a>            <span class="sa">f</span><span class="s2">"need at least order+2 = </span><span class="si">{</span><span class="n">order</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="si">}</span><span class="s2"> samples for order </span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-70"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-70" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-70"></a>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-71"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-71" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-71"></a>    <span class="n">t0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">T</span><span class="p">))</span> <span class="k">if</span> <span class="n">t_ref</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">t_ref</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-72"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-72" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-72"></a>    <span class="n">dT</span> <span class="o">=</span> <span class="n">T</span> <span class="o">-</span> <span class="n">t0</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-73"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-73" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-73"></a>    <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vander</span><span class="p">(</span><span class="n">dT</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">increasing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># (N, order+1)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-74"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-74" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-74"></a>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-75"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-75" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-75"></a>    <span class="n">report</span> <span class="o">=</span> <span class="n">assess_least_squares</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-76"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-76" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-76"></a>    <span class="k">if</span> <span class="n">report</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="n">Observability</span><span class="o">.</span><span class="n">UNOBSERVABLE</span><span class="p">:</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-77"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-77" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-77"></a>        <span class="k">raise</span> <span class="n">CalibrationError</span><span class="p">(</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-78"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-78" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-78"></a>            <span class="sa">f</span><span class="s2">"temperature excitation (range </span><span class="si">{</span><span class="n">dT</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">dT</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">) cannot "</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-79"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-79" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-79"></a>            <span class="sa">f</span><span class="s2">"support a degree-</span><span class="si">{</span><span class="n">order</span><span class="si">}</span><span class="s2"> model; reduce the order or widen the sweep"</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-80"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-80" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-80"></a>        <span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-81"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-81" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-81"></a>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-82"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-82" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-82"></a>    <span class="n">coeffs</span><span class="p">,</span> <span class="n">residuals</span><span class="p">,</span> <span class="n">rank</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-83"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-83" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-83"></a>    <span class="n">resid</span> <span class="o">=</span> <span class="n">B</span> <span class="o">-</span> <span class="n">V</span> <span class="o">@</span> <span class="n">coeffs</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-84"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-84" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-84"></a>    <span class="n">dof</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">T</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="p">(</span><span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-85"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-85" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-85"></a>    <span class="n">sigma2</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">resid</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">resid</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">dof</span><span class="p">))</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-86"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-86" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-86"></a>    <span class="n">cov</span> <span class="o">=</span> <span class="n">sigma2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">V</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">V</span><span class="p">)</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-87"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-87" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-87"></a>    <span class="n">rms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">resid</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-88"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-88" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-88"></a>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-89"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-89" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-89"></a>    <span class="k">return</span> <span class="n">TemperatureBiasModel</span><span class="p">(</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-90"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-90" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-90"></a>        <span class="n">coeffs</span><span class="o">=</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">t_ref</span><span class="o">=</span><span class="n">t0</span><span class="p">,</span> <span class="n">covariance</span><span class="o">=</span><span class="n">cov</span><span class="p">,</span> <span class="n">rms_residual</span><span class="o">=</span><span class="n">rms</span><span class="p">,</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-91"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-91" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-91"></a>        <span class="n">observability</span><span class="o">=</span><span class="n">report</span><span class="p">,</span>
+</span><span id="qnav.calibration.temperature.fit_temperature_bias--source--__span-0-92"><a id="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-92" name="qnav.calibration.temperature.fit_temperature_bias--source--__codelineno-0-92"></a>    <span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="calibrationlever_arm">calibration.lever_arm<a class="headerlink" href="#calibrationlever_arm" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="qnav.calibration.lever_arm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-module-name">qnav.calibration.lever_arm</span>
+
+
+<a href="#qnav.calibration.lever_arm" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <p>Accelerometer lever-arm estimation from rigid-body kinematics.</p>
+<p>Two accelerometers (or an accelerometer and the body reference point) on the
+same rigid body differ by the lever-arm term</p>
+<div class="language-text highlight"><pre><span></span><code>a_s − a_ref = ω̇ × r + ω × (ω × r)  =  ([ω̇]× + [ω]×[ω]×) r
+</code></pre></div>
+<p>which is linear in the lever arm <code>r</code>. Stacking samples gives an LSQ
+problem whose excitation requires <em>angular acceleration and/or rotation
+about at least two axes</em> — pure translation or constant single-axis spin
+leaves parts of <code>r</code> unobservable, which the returned report exposes.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<h4 id="qnav.calibration.lever_arm-classes">Classes<a href="#qnav.calibration.lever_arm-classes" class="headerlink" title="Permanent link">&para;</a></h4>
+<h4 id="qnav.calibration.lever_arm-functions">Functions:<a href="#qnav.calibration.lever_arm-functions" class="headerlink" title="Permanent link">&para;</a></h4>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="qnav.calibration.lever_arm.estimate_lever_arm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">estimate_lever_arm</span>
+
+
+<a href="#qnav.calibration.lever_arm.estimate_lever_arm" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">estimate_lever_arm</span><span class="p">(</span><span class="n">omega</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">omega_dot</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">accel_diff</span><span class="p">:</span> <span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LeverArmEstimate</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Estimate the lever arm from synchronized samples.</p>
+<p><code>omega</code>/<code>omega_dot</code>: (N, 3) body angular rate [rad/s] and its
+derivative [rad/s²]; <code>accel_diff</code>: (N, 3) measured <code>a_sensor −
+a_reference</code> [m/s²] in the same body frame. Raises
+:class:<code>CalibrationError</code> when the motion leaves the lever arm
+unobservable (report available on the exception's <code>args</code>).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>qnav/calibration/lever_arm.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-84">84</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-40"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-40" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-40"></a><span class="k">def</span><span class="w"> </span><span class="nf">estimate_lever_arm</span><span class="p">(</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-41"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-41" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-41"></a>    <span class="n">omega</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-42"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-42" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-42"></a>    <span class="n">omega_dot</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-43"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-43" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-43"></a>    <span class="n">accel_diff</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-44"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-44" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-44"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LeverArmEstimate</span><span class="p">:</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-45"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-45" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-45"></a><span class="w">    </span><span class="sd">"""Estimate the lever arm from synchronized samples.</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-46"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-46" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-46"></a>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-47"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-47" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-47"></a><span class="sd">    ``omega``/``omega_dot``: (N, 3) body angular rate [rad/s] and its</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-48"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-48" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-48"></a><span class="sd">    derivative [rad/s²]; ``accel_diff``: (N, 3) measured ``a_sensor −</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-49"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-49" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-49"></a><span class="sd">    a_reference`` [m/s²] in the same body frame. Raises</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-50"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-50" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-50"></a><span class="sd">    :class:`CalibrationError` when the motion leaves the lever arm</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-51"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-51" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-51"></a><span class="sd">    unobservable (report available on the exception's ``args``).</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-52"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-52" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-52"></a><span class="sd">    """</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-53"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-53" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-53"></a>    <span class="n">w</span> <span class="o">=</span> <span class="n">ensure_shape</span><span class="p">(</span><span class="n">omega</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"omega"</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-54"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-54" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-54"></a>    <span class="n">wd</span> <span class="o">=</span> <span class="n">ensure_shape</span><span class="p">(</span><span class="n">omega_dot</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"omega_dot"</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-55"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-55" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-55"></a>    <span class="n">ad</span> <span class="o">=</span> <span class="n">ensure_shape</span><span class="p">(</span><span class="n">accel_diff</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"accel_diff"</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-56"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-56" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-56"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">wd</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">ad</span><span class="o">.</span><span class="n">shape</span><span class="p">):</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-57"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-57" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-57"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"omega, omega_dot, accel_diff must share shape (N, 3)"</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-58"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-58" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-58"></a>    <span class="n">n</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-59"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-59" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-59"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-60"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-60" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-60"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least 3 samples"</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-61"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-61" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-61"></a>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-62"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-62" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-62"></a>    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">3</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-63"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-63" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-63"></a>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-64"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-64" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-64"></a>        <span class="n">Wx</span> <span class="o">=</span> <span class="n">so3</span><span class="o">.</span><span class="n">hat</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-65"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-65" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-65"></a>        <span class="n">A</span><span class="p">[</span><span class="mi">3</span> <span class="o">*</span> <span class="n">k</span><span class="p">:</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">so3</span><span class="o">.</span><span class="n">hat</span><span class="p">(</span><span class="n">wd</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">+</span> <span class="n">Wx</span> <span class="o">@</span> <span class="n">Wx</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-66"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-66" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-66"></a>    <span class="n">b</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-67"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-67" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-67"></a>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-68"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-68" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-68"></a>    <span class="n">report</span> <span class="o">=</span> <span class="n">assess_least_squares</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-69"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-69" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-69"></a>    <span class="k">if</span> <span class="n">report</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="n">Observability</span><span class="o">.</span><span class="n">UNOBSERVABLE</span><span class="p">:</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-70"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-70" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-70"></a>        <span class="k">raise</span> <span class="n">CalibrationError</span><span class="p">(</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-71"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-71" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-71"></a>            <span class="s2">"motion does not excite the lever arm (needs angular acceleration "</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-72"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-72" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-72"></a>            <span class="sa">f</span><span class="s2">"or multi-axis rotation); weakest direction </span><span class="si">{</span><span class="n">report</span><span class="o">.</span><span class="n">weakest_direction</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-73"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-73" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-73"></a>        <span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-74"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-74" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-74"></a>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-75"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-75" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-75"></a>    <span class="n">r</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-76"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-76" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-76"></a>    <span class="n">resid</span> <span class="o">=</span> <span class="n">A</span> <span class="o">@</span> <span class="n">r</span> <span class="o">-</span> <span class="n">b</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-77"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-77" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-77"></a>    <span class="n">dof</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-78"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-78" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-78"></a>    <span class="n">sigma2</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">resid</span> <span class="o">@</span> <span class="n">resid</span><span class="p">)</span> <span class="o">/</span> <span class="n">dof</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-79"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-79" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-79"></a>    <span class="n">cov</span> <span class="o">=</span> <span class="n">sigma2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">A</span><span class="p">)</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-80"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-80" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-80"></a>    <span class="k">return</span> <span class="n">LeverArmEstimate</span><span class="p">(</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-81"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-81" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-81"></a>        <span class="n">lever_arm</span><span class="o">=</span><span class="n">r</span><span class="p">,</span> <span class="n">covariance</span><span class="o">=</span><span class="n">cov</span><span class="p">,</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-82"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-82" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-82"></a>        <span class="n">rms_residual</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">resid</span><span class="o">**</span><span class="mi">2</span><span class="p">))),</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-83"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-83" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-83"></a>        <span class="n">observability</span><span class="o">=</span><span class="n">report</span><span class="p">,</span>
+</span><span id="qnav.calibration.lever_arm.estimate_lever_arm--source--__span-0-84"><a id="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-84" name="qnav.calibration.lever_arm.estimate_lever_arm--source--__codelineno-0-84"></a>    <span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
