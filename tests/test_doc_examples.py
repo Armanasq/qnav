@@ -4,6 +4,7 @@ Documentation examples are part of the public contract: an API change that
 breaks an example fails here before it reaches a user.
 """
 
+import importlib.util
 import pathlib
 import re
 import warnings
@@ -41,4 +42,28 @@ def _blocks():
 def test_doc_example_executes(code):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # examples may demonstrate warning paths
-        exec(compile(code, "<doc-example>", "exec"), {"__name__": "__doc_example__"})
+        try:
+            exec(compile(code, "<doc-example>", "exec"), {"__name__": "__doc_example__"})
+        except ImportError as exc:
+            missing = exc.__cause__ if isinstance(exc.__cause__, ModuleNotFoundError) else exc
+            if (
+                isinstance(missing, ModuleNotFoundError)
+                and missing.name in {"scipy", "onnxruntime"}
+                and importlib.util.find_spec(missing.name) is None
+            ):
+                pytest.skip(f"optional dependency {missing.name} is not installed")
+            raise
+
+
+def test_missing_optional_dependency_skips_example(monkeypatch):
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name: None)
+    code = "raise ImportError('optional') from ModuleNotFoundError(name='scipy')"
+    with pytest.raises(pytest.skip.Exception):
+        test_doc_example_executes(code)
+
+
+def test_unexpected_import_error_fails_example(monkeypatch):
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name: None)
+    code = "raise ImportError('broken') from ModuleNotFoundError(name='unexpected')"
+    with pytest.raises(ImportError, match="broken"):
+        test_doc_example_executes(code)
