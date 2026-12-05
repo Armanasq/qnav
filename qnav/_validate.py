@@ -35,6 +35,8 @@ _SYM_TOL = 1e-9
 def ensure_array(x: object, name: str) -> np.ndarray:
     """Convert to float64 ndarray; reject non-numeric input."""
     try:
+        if np.iscomplexobj(x):
+            raise TypeError("complex-valued input")
         a = np.asarray(x, dtype=float)
     except (TypeError, ValueError) as exc:
         raise TypeError(f"{name} must be numeric array-like, got {type(x).__name__}") from exc
@@ -69,6 +71,7 @@ def ensure_vector3(x: object, name: str) -> np.ndarray:
 
 def ensure_unit_quaternion(q: object, name: str = "q", tol: float = _UNIT_TOL) -> np.ndarray:
     """A finite, unit-norm quaternion (scalar-first, trailing dim 4)."""
+    tol = ensure_nonnegative(tol, "tol")
     a = ensure_finite(ensure_shape(q, (4,), name), name)
     n = np.linalg.norm(a, axis=-1)
     if np.any(np.abs(n - 1.0) > tol):
@@ -80,8 +83,9 @@ def ensure_unit_quaternion(q: object, name: str = "q", tol: float = _UNIT_TOL) -
 
 def ensure_rotation_matrix(R: object, name: str = "R", tol: float = _ORTHO_TOL) -> np.ndarray:
     """A finite, proper orthogonal 3x3 matrix (batch-capable)."""
+    tol = ensure_nonnegative(tol, "tol")
     a = ensure_finite(ensure_shape(R, (3, 3), name), name)
-    err = np.abs(np.swapaxes(a, -1, -2) @ a - np.eye(3)).max()
+    err = np.abs(np.swapaxes(a, -1, -2) @ a - np.eye(3)).max(initial=0.0)
     if err > tol:
         raise ValueError(f"{name} is not orthogonal within {tol:g} (max |R^T R - I| = {err:.3g})")
     if np.any(np.linalg.det(a) < 0):
@@ -134,6 +138,8 @@ def ensure_covariance(P: object, dim: int, name: str = "P",
     PSD via smallest eigenvalue of the symmetrized matrix >= ``-psd_tol``.
     Returns the array unchanged (not symmetrized).
     """
+    sym_tol = ensure_nonnegative(sym_tol, "sym_tol")
+    psd_tol = ensure_nonnegative(psd_tol, "psd_tol")
     a = ensure_finite(P, name)
     if a.shape != (dim, dim):
         raise ValueError(f"{name} must have shape ({dim}, {dim}), got {a.shape}")

@@ -19,6 +19,25 @@ class TestEnsureHelpers:
         with pytest.raises(TypeError):
             v.ensure_array("not a number", "x")
 
+    def test_array_rejects_complex_without_discarding_imaginary_part(self):
+        for value in (np.array([1 + 2j, 0, 0]), [1 + 0j, 0, 0]):
+            with pytest.raises(TypeError, match="numeric array-like"):
+                v.ensure_array(value, "x")
+
+    @pytest.mark.parametrize("bad", [np.nan, np.inf, -1.0])
+    def test_invalid_tolerance_cannot_disable_validation(self, bad):
+        with pytest.raises(ValueError, match="tol"):
+            v.ensure_unit_quaternion([2.0, 0, 0, 0], tol=bad)
+        with pytest.raises(ValueError, match="tol"):
+            v.ensure_rotation_matrix(2 * np.eye(3), tol=bad)
+        with pytest.raises(ValueError, match="sym_tol"):
+            v.ensure_covariance(np.eye(3), 3, sym_tol=bad)
+        with pytest.raises(ValueError, match="psd_tol"):
+            v.ensure_covariance(np.eye(3), 3, psd_tol=bad)
+
+    def test_empty_rotation_batch(self):
+        assert v.ensure_rotation_matrix(np.empty((0, 3, 3))).shape == (0, 3, 3)
+
     def test_shape_trailing_and_batch(self):
         assert v.ensure_shape(np.zeros((5, 3)), (3,), "x").shape == (5, 3)
         with pytest.raises(ValueError, match="trailing shape"):
