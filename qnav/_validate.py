@@ -35,9 +35,10 @@ _SYM_TOL = 1e-9
 def ensure_array(x: object, name: str) -> np.ndarray:
     """Convert to float64 ndarray; reject non-numeric input."""
     try:
-        if np.iscomplexobj(x):
+        raw = np.asarray(x)
+        if np.iscomplexobj(raw):
             raise TypeError("complex-valued input")
-        a = np.asarray(x, dtype=float)
+        a = np.asarray(raw, dtype=float)
     except (TypeError, ValueError) as exc:
         raise TypeError(f"{name} must be numeric array-like, got {type(x).__name__}") from exc
     return a
