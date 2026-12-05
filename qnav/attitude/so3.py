@@ -50,11 +50,18 @@ def vee(Omega: np.ndarray) -> np.ndarray:
 
 
 def _sin_cos_coeffs(theta: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Stable ``A = sin θ / θ`` and ``B = (1 − cos θ)/θ²`` with series fallback."""
+    """Stable ``A = sin θ / θ`` and ``B = (1 − cos θ)/θ²`` with series fallback.
+
+    ``B`` uses the half-angle identity ``1 − cos θ = 2 sin²(θ/2)``: the naive
+    difference cancels catastrophically for θ ≲ 1e-4 (up to ~10% relative
+    error just above the series switch); the identity is exact-to-rounding
+    everywhere.
+    """
     small = theta < SMALL_ANGLE
     safe = np.where(small, 1.0, theta)
     A = np.where(small, 1.0 - theta**2 / 6.0, np.sin(safe) / safe)
-    B = np.where(small, 0.5 - theta**2 / 24.0, (1.0 - np.cos(safe)) / safe**2)
+    s_half = np.sin(0.5 * safe)
+    B = np.where(small, 0.5 - theta**2 / 24.0, 2.0 * s_half * s_half / safe**2)
     return A, B
 
 
@@ -120,7 +127,8 @@ def left_jacobian(phi: np.ndarray) -> np.ndarray:
     theta = np.linalg.norm(phi, axis=-1)
     small = theta < SMALL_ANGLE
     safe = np.where(small, 1.0, theta)
-    B = np.where(small, 0.5 - theta**2 / 24.0, (1.0 - np.cos(safe)) / safe**2)
+    s_half = np.sin(0.5 * safe)
+    B = np.where(small, 0.5 - theta**2 / 24.0, 2.0 * s_half * s_half / safe**2)
     C = np.where(small, 1.0 / 6.0 - theta**2 / 120.0, (safe - np.sin(safe)) / safe**3)
     K = hat(phi)
     eye3 = np.broadcast_to(np.eye(3), K.shape)

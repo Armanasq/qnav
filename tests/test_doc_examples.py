@@ -11,7 +11,20 @@ import warnings
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DOC_FILES = [ROOT / "README.md", ROOT / "docs" / "getting_started.md"]
+DOC_FILES = [
+    ROOT / "README.md",
+    ROOT / "docs" / "getting_started.md",
+    ROOT / "docs" / "index.md",
+    ROOT / "docs" / "guides" / "estimators.md",
+    ROOT / "docs" / "guides" / "navigation.md",
+    ROOT / "docs" / "guides" / "timing.md",
+    ROOT / "docs" / "guides" / "validation.md",
+    ROOT / "docs" / "guides" / "interop.md",
+    ROOT / "docs" / "tutorials" / "attitude_on_real_data.md",
+    ROOT / "docs" / "tutorials" / "ingest_raw_imu.md",
+    ROOT / "docs" / "tutorials" / "noise_identification.md",
+    ROOT / "docs" / "tutorials" / "gnss_outage.md",
+]
 
 _BLOCK_RE = re.compile(r"```python\n(.*?)```", re.S)
 

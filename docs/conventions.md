@@ -145,7 +145,25 @@ tangent error), process and measurement noise semantics, frame of each measureme
 and covariance meaning. Filters are **stepwise objects** (`predict`/`update`), not
 batch constructors; batch helpers wrap them.
 
-## 11. Traceability
+## 11. Navigation state
+
+`qnav.nav.NavState` fixes the full-state conventions:
+
+| Field | `frame="NED"` | `frame="ECEF"` |
+|---|---|---|
+| `q` | `q_nb` (NED ← body) | `q_eb` (ECEF ← body) |
+| `v` | NED [m/s] | ECEF [m/s] |
+| `p` | geodetic `[lat, lon, h]` [rad, rad, m], WGS-84 | `r_ecef` [m] |
+| `bg`, `ba` | additive body-frame IMU biases; random walks | same |
+
+The 15-state error ordering is fixed: `[δθ, δv, δp, δbg, δba]`, with `δθ`
+the right/local attitude error and `δp` in meters in the navigation frame
+(converted through the local radii on injection for geodetic states).
+Timestamps everywhere are seconds in the caller's clock; qnav assumes no
+epoch. Measurement carriers (`qnav.filters.contracts.Measurement`) state
+their frame and covariance semantics per field.
+
+## 12. Traceability
 
 Every implemented formula cites a source from `docs/source_index.md`, a standard
 identity, or an in-repo derivation in `docs/math/`. See `docs/math/formula_catalog.md`.

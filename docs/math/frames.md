@@ -17,6 +17,15 @@ qnav addresses this with **typed frame transforms**: objects that carry their so
 
 All frames are right-handed. Left-handed frames are not representable — constructing one raises `ConventionError`.
 
+<figure markdown>
+![NED and ENU world triads with the gravity vector and an FRD body triad at a sample attitude](../assets/figures/frames3d_light.svg#only-light)
+![NED and ENU world triads with the gravity vector and an FRD body triad at a sample attitude](../assets/figures/frames3d_dark.svg#only-dark)
+<figcaption>The two local-tangent conventions side by side, with gravity and
+an FRD body triad at yaw 40°, pitch −15°, roll 10°. NED's z-axis points along
+gravity, ENU's against it — the involutory permutation below maps one to the
+other. Regenerate with docs/.visualization_sources/fig_frames3d.py.</figcaption>
+</figure>
+
 **NED vs ENU**: both are first-class in qnav. There is no default. Every function that depends on the navigation frame takes an explicit `frame` argument. The conversion between them is an involutory permutation:
 
 \[

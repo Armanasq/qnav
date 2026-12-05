@@ -1,6 +1,34 @@
 # filters
 
-Attitude filters: Complementary, Mahony (PI feedback), Madgwick (gradient descent), Quaternion EKF, Error-State Kalman Filter.
+Attitude filters and the estimator system they share: contracts and
+lifecycle, chi-square gating with robust losses, sensor quarantine, and the
+timestamped fusion pipeline. Concepts and configuration:
+[estimator contracts guide](../guides/estimators.md) ·
+[timing guide](../guides/timing.md).
+
+## filters.contracts
+
+::: qnav.filters.contracts
+    options:
+      show_source: true
+
+## filters.robust
+
+::: qnav.filters.robust
+    options:
+      show_source: true
+
+## filters.pipeline
+
+::: qnav.filters.pipeline
+    options:
+      show_source: true
+
+## filters.invariant
+
+::: qnav.filters.invariant
+    options:
+      show_source: true
 
 ## filters.eskf
 

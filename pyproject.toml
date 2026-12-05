@@ -25,6 +25,7 @@ dependencies = ["numpy>=1.22"]
 
 [project.optional-dependencies]
 datasets = ["h5py>=3.8"]
+tgdcm = ["onnxruntime>=1.16"]
 interop = ["scipy>=1.7", "pandas>=1.3"]
 test = ["pytest>=7", "pytest-xdist>=3", "hypothesis>=6", "pytest-cov"]
 docs = [
@@ -41,8 +42,16 @@ Homepage = "https://github.com/armanasq/qnav"
 Documentation = "https://armanasq.github.io/qnav/"
 Repository = "https://github.com/armanasq/qnav"
 
+[tool.setuptools]
+# do not sweep stray files under qnav/ (research repo TG-DCM/, datasets
+# data/) into the wheel; only explicit package-data ships
+include-package-data = false
+
 [tool.setuptools.packages.find]
 include = ["qnav*"]
+# no namespace packages: without this, pyproject-mode find sweeps any
+# subdirectory (research repo qnav/TG-DCM, datasets qnav/data) into the wheel
+namespaces = false
 
 [tool.setuptools.dynamic]
 version = { attr = "qnav.__version__" }
@@ -50,10 +59,17 @@ version = { attr = "qnav.__version__" }
 [tool.setuptools.package-data]
 qnav = ["py.typed"]
 
+# the TG-DCM research repo and benchmark datasets live inside qnav/ in the
+# source tree but are not part of the installable package
+[tool.setuptools.exclude-package-data]
+qnav = ["TG-DCM/**", "data/**"]
+
 # mypy no longer targets 3.9 semantics; runtime 3.9 support is covered by the
 # CI test matrix.
 [tool.mypy]
 packages = ["qnav"]
+# the vendored TG-DCM research repo is not part of the qnav package
+exclude = ["qnav/TG-DCM/"]
 python_version = "3.10"
 warn_unused_ignores = true
 warn_redundant_casts = true
@@ -62,7 +78,7 @@ no_implicit_optional = true
 # optional interop dependencies: adapters import them lazily; stubs are not
 # a runtime requirement
 [[tool.mypy.overrides]]
-module = ["scipy.*", "pandas.*", "h5py.*"]
+module = ["scipy.*", "pandas.*", "h5py.*", "onnxruntime.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
@@ -73,6 +89,7 @@ addopts = "-q -n auto"
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["qnav/TG-DCM", "qnav/data"]
 target-version = "py39"
 
 [tool.ruff.lint]

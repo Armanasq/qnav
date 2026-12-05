@@ -35,9 +35,10 @@ from typing import Tuple
 import numpy as np
 
 from qnav._validate import ensure_nonnegative, ensure_positive_dt, ensure_vector3
+from qnav.attitude import _scalar as sk
 from qnav.attitude import dcm as dcm_mod
 from qnav.attitude import quaternion as quat
-from qnav.attitude import so3
+from qnav.attitude import so3  # noqa: F401  (public tolerance references)
 
 __all__ = ["ImuPreintegration", "PreintegratedImu"]
 
@@ -119,9 +120,9 @@ class ImuPreintegration:
         dt = ensure_positive_dt(dt)
 
         dR_k = dcm_mod.from_quaternion(self.dq)     # ΔR_ik
-        E = so3.exp(w * dt)                          # Exp(w dt)
-        Jr = so3.right_jacobian(w * dt)
-        A_hat = so3.hat(a)
+        E = sk.so3_exp(w * dt)                    # Exp(w dt)
+        Jr = sk.right_jacobian(w * dt)
+        A_hat = sk.so3_hat(a)
 
         # noise/state transition over [δθ, δv, δp] (Forster eq. 59-63 form)
         A = np.eye(9)
@@ -150,7 +151,8 @@ class ImuPreintegration:
         # deltas (position first — it uses the pre-update dv)
         self.dp = self.dp + self.dv * dt + 0.5 * dR_k @ a * dt**2
         self.dv = self.dv + dR_k @ a * dt
-        self.dq = quat.normalize(quat.mul(self.dq, quat.exp(w * dt)))
+        dq = sk.quat_mul(self.dq, sk.quat_exp(w * dt))
+        self.dq = dq / np.sqrt(dq @ dq)
         self.dt_total += dt
 
     def result(self) -> PreintegratedImu:

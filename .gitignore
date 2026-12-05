@@ -11,3 +11,7 @@ build/
 
 # benchmark datasets (hundreds of MB): obtain separately, see qnav/validation/imu_datasets.py
 # qnav/data/
+
+# figure generators (assets are committed; sources are local tooling)
+docs/.visualization_sources/
+site/

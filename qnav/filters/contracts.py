@@ -153,7 +153,7 @@ class InnovationStatistics:
         """Mean NIS over the sliding window (NaN when empty)."""
         if not self.recent_nis:
             return float("nan")
-        return float(np.mean(self.recent_nis))
+        return float(np.mean(np.fromiter(self.recent_nis, dtype=float)))
 
     @property
     def mean_nis(self) -> float:

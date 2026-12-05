@@ -374,6 +374,21 @@ Every decision is reported in `last_update` (`accepted`, `rejection_reason`, `ni
 
 ---
 
+## Beyond attitude
+
+- Position/velocity estimation, measurement models, preintegration:
+  [inertial navigation guide](guides/navigation.md)
+- Gating, robust losses, quarantine, snapshots, health:
+  [estimator contracts guide](guides/estimators.md)
+- Asynchronous sensor streams and delayed measurements:
+  [timing guide](guides/timing.md)
+- Replaying real benchmark datasets and reading the committed results:
+  [validation guide](guides/validation.md)
+- SciPy, CSV/pandas, and the TG-DCM network:
+  [interop guide](guides/interop.md)
+
+---
+
 ## Testing and validation
 
 ```bash

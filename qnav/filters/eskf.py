@@ -34,8 +34,9 @@ from collections import deque
 from typing import Deque, Dict, Optional
 
 from qnav._validate import ensure_covariance, ensure_nonnegative, ensure_positive, ensure_vector3
+from qnav.attitude import _scalar as sk
 from qnav.attitude import quaternion as quat
-from qnav.attitude import so3
+from qnav.attitude import so3  # noqa: F401  (public tolerance references)
 from qnav.filters._kalman import gated_joseph_update
 from qnav.filters.base import AttitudeFilter
 from qnav.filters.contracts import EstimatorHealth
@@ -95,18 +96,20 @@ class Eskf(AttitudeFilter):
         """Propagate nominal state and error covariance with one gyro sample."""
         w_hat = omega_body - self.bias
         phi = w_hat * dt
-        self.q = quat.normalize(quat.mul(self.q, quat.exp(phi)))
+        q = sk.quat_mul(self.q, sk.quat_exp(phi))
+        self.q = q / np.sqrt(q @ q)
 
         F = np.zeros((6, 6))
-        F[:3, :3] = so3.exp(phi).T
-        F[:3, 3:] = -so3.right_jacobian(phi) * dt
+        F[:3, :3] = sk.so3_exp(phi).T
+        F[:3, 3:] = -sk.right_jacobian(phi) * dt
         F[3:, 3:] = np.eye(3)
 
         Qd = np.zeros((6, 6))
         Qd[:3, :3] = (self.sigma_g**2 * dt) * np.eye(3)
         Qd[3:, 3:] = (self.sigma_bw**2 * dt) * np.eye(3)
 
-        self.P = F @ self.P @ F.T + Qd
+        P = F @ self.P @ F.T + Qd
+        self.P = 0.5 * (P + P.T)     # enforce symmetry against FP drift
         return self.q
 
     # -- updates -----------------------------------------------------------
@@ -146,9 +149,9 @@ class Eskf(AttitudeFilter):
             raise ValueError("v_body_meas must have non-zero norm")
         vb = vb / nb
 
-        v_hat = quat.rotate_frame(self.q, vn)  # R̂ᵀ v_nav
+        v_hat = sk.quat_rotate_frame(self.q, vn)  # R̂ᵀ v_nav
         H = np.zeros((3, 6))
-        H[:, :3] = so3.hat(v_hat)
+        H[:, :3] = sk.so3_hat(v_hat)
         R = (sigma**2) * np.eye(3)
         innov = vb - v_hat
 
@@ -181,11 +184,13 @@ class Eskf(AttitudeFilter):
     # -- internals ----------------------------------------------------------
     def _inject(self, dx: np.ndarray) -> None:
         dtheta, dbias = dx[:3], dx[3:]
-        self.q = quat.normalize(quat.mul(self.q, quat.exp(dtheta)))
+        q = sk.quat_mul(self.q, sk.quat_exp(dtheta))
+        self.q = q / np.sqrt(q @ q)
         self.bias = self.bias + dbias
         G = np.eye(6)
-        G[:3, :3] = np.eye(3) - 0.5 * so3.hat(dtheta)
-        self.P = G @ self.P @ G.T
+        G[:3, :3] = np.eye(3) - 0.5 * sk.so3_hat(dtheta)
+        P = G @ self.P @ G.T
+        self.P = 0.5 * (P + P.T)
 
     @property
     def attitude_std(self) -> np.ndarray:

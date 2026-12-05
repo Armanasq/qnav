@@ -7,22 +7,24 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  logo: assets/favicon.svg
+  favicon: assets/favicon.svg
   palette:
-    - scheme: slate
-      primary: indigo
-      accent: cyan
-      toggle:
-        icon: material/brightness-4
-        name: Switch to light mode
     - scheme: default
-      primary: indigo
-      accent: cyan
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-7
+        icon: material/weather-night
         name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   font:
     text: Inter
-    code: JetBrains Mono
+    code: IBM Plex Mono
   features:
     - navigation.tabs
     - navigation.tabs.sticky
@@ -56,7 +58,11 @@ plugins:
 markdown_extensions:
   - admonition
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
@@ -81,6 +87,7 @@ extra_javascript:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/ginkgoq.css
 
 extra:
   social:
@@ -93,6 +100,17 @@ nav:
   - Home: index.md
   - Getting Started: getting_started.md
   - Conventions: conventions.md
+  - Tutorials:
+    - Attitude on a Real Recording: tutorials/attitude_on_real_data.md
+    - Ingesting Raw IMU Data: tutorials/ingest_raw_imu.md
+    - Noise Identification & Tuning: tutorials/noise_identification.md
+    - ESKF Through a GNSS Outage: tutorials/gnss_outage.md
+  - Guides:
+    - Estimator Contracts & Robustness: guides/estimators.md
+    - Inertial Navigation: guides/navigation.md
+    - Sensor Timing & Fusion Pipeline: guides/timing.md
+    - Real-Data Validation: guides/validation.md
+    - Interoperability: guides/interop.md
   - Math:
     - Quaternion Algebra: math/quaternions.md
     - SO(3) Lie Group: math/so3.md
@@ -119,6 +137,9 @@ nav:
     - sensors: api/sensors.md
     - calibration: api/calibration.md
     - determination: api/determination.md
+    - nav: api/nav.md
+    - interop: api/interop.md
+    - validation: api/validation.md
     - filters: api/filters.md
     - geomag: api/geomag.md
     - simulation: api/simulation.md

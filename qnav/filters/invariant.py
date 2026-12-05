@@ -27,9 +27,10 @@ from typing import Dict, Optional
 import numpy as np
 
 from qnav._validate import ensure_covariance, ensure_nonnegative, ensure_positive, ensure_vector3
+from qnav.attitude import _scalar as sk
 from qnav.attitude import dcm as dcm_mod
-from qnav.attitude import quaternion as quat
-from qnav.attitude import so3
+from qnav.attitude import quaternion as quat  # noqa: F401
+from qnav.attitude import so3  # noqa: F401
 from qnav.filters._kalman import gated_joseph_update
 from qnav.filters.base import AttitudeFilter
 from qnav.filters.robust import GatePolicy, SensorMonitor
@@ -68,7 +69,8 @@ class LeftInvariantEskf(AttitudeFilter):
     def _predict(self, omega_body: np.ndarray, dt: float) -> np.ndarray:
         w_hat = omega_body - self.bias
         R = dcm_mod.from_quaternion(self.q)
-        self.q = quat.normalize(quat.mul(self.q, quat.exp(w_hat * dt)))
+        q = sk.quat_mul(self.q, sk.quat_exp(w_hat * dt))
+        self.q = q / np.sqrt(q @ q)
 
         # left-invariant error dynamics: dtheta_n' = dtheta_n - R dbg dt
         F = np.eye(6)
@@ -80,7 +82,8 @@ class LeftInvariantEskf(AttitudeFilter):
         Qd[:3, :3] = (self.sigma_g**2 * dt) * np.eye(3)
         Qd[3:, 3:] = (self.sigma_bw**2 * dt) * np.eye(3)
 
-        self.P = F @ self.P @ F.T + Qd
+        P = F @ self.P @ F.T + Qd
+        self.P = 0.5 * (P + P.T)
         return self.q
 
     def update_direction(
@@ -106,9 +109,9 @@ class LeftInvariantEskf(AttitudeFilter):
         vb = vb / nb
 
         # nav-frame innovation: R̂ v_b = Exp(−δθ) v_nav ⇒ z ≈ +[v_nav]× δθ
-        innov = quat.rotate_vector(self.q, vb) - vn
+        innov = sk.quat_rotate_vector(self.q, vb) - vn
         H = np.zeros((3, 6))
-        H[:, :3] = so3.hat(vn)                        # state-independent
+        H[:, :3] = sk.so3_hat(vn)                  # state-independent
         gated_joseph_update(self, H, (sigma**2) * np.eye(3), innov,
                             inject=self._inject, sensor_id=sensor_id,
                             timestamp=timestamp)
@@ -133,11 +136,13 @@ class LeftInvariantEskf(AttitudeFilter):
     def _inject(self, dx: np.ndarray) -> None:
         dtheta_n, dbias = dx[:3], dx[3:]
         # left error: q <- Exp(dtheta_n) (x) q
-        self.q = quat.normalize(quat.mul(quat.exp(dtheta_n), self.q))
+        q = sk.quat_mul(sk.quat_exp(dtheta_n), self.q)
+        self.q = q / np.sqrt(q @ q)
         self.bias = self.bias + dbias
         G = np.eye(6)
-        G[:3, :3] = np.eye(3) + 0.5 * so3.hat(dtheta_n)
-        self.P = G @ self.P @ G.T
+        G[:3, :3] = np.eye(3) + 0.5 * sk.so3_hat(dtheta_n)
+        P = G @ self.P @ G.T
+        self.P = 0.5 * (P + P.T)
 
     @property
     def attitude_std(self) -> np.ndarray:

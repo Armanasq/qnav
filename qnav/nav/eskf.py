@@ -45,14 +45,14 @@ from qnav._validate import (
     ensure_positive_dt,
     ensure_vector3,
 )
-from qnav.attitude import quaternion as quat
-from qnav.attitude import so3
+from qnav.attitude import _scalar as sk
+from qnav.attitude import so3  # noqa: F401  (public tolerance references)
 from qnav.filters._kalman import gated_joseph_update
 from qnav.filters.base import EstimatorLifecycle
 from qnav.filters.contracts import EstimatorHealth
 from qnav.filters.robust import GatePolicy, SensorMonitor
 from qnav.frames.earth import meridian_radius, transverse_radius
-from qnav.nav.mechanization import propagate_state
+from qnav.nav.mechanization import _propagate_ned_unchecked, propagate_ecef, propagate_state  # noqa: F401
 from qnav.nav.state import NavState
 from qnav.types import ArrayLike
 
@@ -130,13 +130,16 @@ class NavEskf(EstimatorLifecycle):
         f = f_meas - self.state.ba
         R = quat_to_dcm(self.state.q)  # attitude at step start (F linearization point)
 
-        self.state = propagate_state(self.state, w, f, dt)
+        if self.state.frame == "NED":
+            self.state = _propagate_ned_unchecked(self.state, w, f, dt)
+        else:
+            self.state = propagate_ecef(self.state, w, f, dt)
 
         phi = w * dt
         F = np.eye(15)
-        F[0:3, 0:3] = so3.exp(phi).T
-        F[0:3, 9:12] = -so3.right_jacobian(phi) * dt
-        F[3:6, 0:3] = -R @ so3.hat(f) * dt
+        F[0:3, 0:3] = sk.so3_exp(phi).T
+        F[0:3, 9:12] = -sk.right_jacobian(phi) * dt
+        F[3:6, 0:3] = -R @ sk.so3_hat(f) * dt
         F[3:6, 12:15] = -R * dt
         F[6:9, 3:6] = np.eye(3) * dt
 
@@ -146,7 +149,8 @@ class NavEskf(EstimatorLifecycle):
         Qd[9:12, 9:12] = (self.sigma_bg**2 * dt) * np.eye(3)
         Qd[12:15, 12:15] = (self.sigma_ba**2 * dt) * np.eye(3)
 
-        self.P = F @ self.P @ F.T + Qd
+        P = F @ self.P @ F.T + Qd
+        self.P = 0.5 * (P + P.T)     # enforce symmetry against FP drift
         return self.state
 
     # -- updates ---------------------------------------------------------------
@@ -208,9 +212,9 @@ class NavEskf(EstimatorLifecycle):
         if nb < 1e-12:
             raise ValueError("v_body_meas must have non-zero norm")
         vb = vb / nb
-        v_hat = quat.rotate_frame(self.state.q, vn)
+        v_hat = sk.quat_rotate_frame(self.state.q, vn)
         H = np.zeros((3, 15))
-        H[:, 0:3] = so3.hat(v_hat)
+        H[:, 0:3] = sk.so3_hat(v_hat)
         innov = vb - v_hat
         result = gated_joseph_update(self, H, (sigma**2) * np.eye(3), innov,
                                      inject=self._inject, sensor_id=sensor_id,
@@ -249,7 +253,8 @@ class NavEskf(EstimatorLifecycle):
     # -- internals ---------------------------------------------------------------
     def _inject(self, dx: np.ndarray) -> None:
         dtheta, dv, dp, dbg, dba = (dx[0:3], dx[3:6], dx[6:9], dx[9:12], dx[12:15])
-        q_new = quat.normalize(quat.mul(self.state.q, quat.exp(dtheta)))
+        q_new = sk.quat_mul(self.state.q, sk.quat_exp(dtheta))
+        q_new = q_new / np.sqrt(q_new @ q_new)
         if self.state.frame == "NED":
             lat, lon, h = (float(x) for x in self.state.p)
             M = float(meridian_radius(lat))
@@ -267,8 +272,9 @@ class NavEskf(EstimatorLifecycle):
         )
         # post-injection covariance reset (attitude block only; Solà eq. 287)
         G = np.eye(15)
-        G[0:3, 0:3] = np.eye(3) - 0.5 * so3.hat(dtheta)
-        self.P = G @ self.P @ G.T
+        G[0:3, 0:3] = np.eye(3) - 0.5 * sk.so3_hat(dtheta)
+        P = G @ self.P @ G.T
+        self.P = 0.5 * (P + P.T)
 
     # -- diagnostics ---------------------------------------------------------------
     @property
